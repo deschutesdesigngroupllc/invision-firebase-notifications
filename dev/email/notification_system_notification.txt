@@ -1,0 +1,5 @@
+<ips:template parameters="$email" />
+
+This is a test notification.
+
+-- {setting="board_name"}

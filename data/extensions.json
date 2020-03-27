@@ -1,0 +1,13 @@
+{
+    "core": {
+        "FileStorage": {
+            "GoogleServiceAccount": "IPS\\firebase\\extensions\\core\\FileStorage\\GoogleServiceAccount"
+        },
+        "EditorLocations": {
+            "RegistrationInstructions": "IPS\\firebase\\extensions\\core\\EditorLocations\\RegistrationInstructions"
+        },
+        "Notifications": {
+            "TestNotification": "IPS\\firebase\\extensions\\core\\Notifications\\TestNotification"
+        }
+    }
+}

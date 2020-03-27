@@ -1,0 +1,10 @@
+{
+    "settings": {
+        "type": "S",
+        "class": "\\IPS\\Theme\\class_core_front_system"
+    },
+    "notification": {
+        "type": "C",
+        "class": "\\IPS\\Notification"
+    }
+}

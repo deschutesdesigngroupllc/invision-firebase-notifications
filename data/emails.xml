@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<emails><template><template_app>firebase</template_app><template_name>notification_system_notification</template_name><template_content_html><![CDATA[<br />
+<table width='100%' cellpadding='0' cellspacing='0' border='0'>
+    <tr>
+        <td dir='{dir}'>
+            {$email->language->addToStack( "notifications__system_notification_text" )}
+        </td>
+    </tr>
+</table>
+<br />
+<em style='color: #8c8c8c'>&mdash; {setting="board_name"}</em>]]></template_content_html><template_data>$email</template_data><template_content_plaintext>
+This is a test notification.
+
+-- {setting="board_name"}</template_content_plaintext><template_pinned>0</template_pinned></template></emails>

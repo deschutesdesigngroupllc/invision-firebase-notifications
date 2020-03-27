@@ -1,0 +1,14 @@
+{
+    "front": {
+        "settings": {
+            "default_controller": "",
+            "protected": 0
+        }
+    },
+    "admin": {
+        "settings": {
+            "default_controller": "settings",
+            "protected": 0
+        }
+    }
+}

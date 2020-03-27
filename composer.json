@@ -1,0 +1,30 @@
+{
+  "name": "deschutesdesigngroupllc/firebasenotificationsforipb",
+  "description": "An application that allows your Invision Power Board website to send notifications to a Firebase enabled application.",
+  "keywords": [
+    "ipb",
+    "push notifications",
+    "firebase",
+    "google"
+  ],
+  "authors": [
+    {
+      "name": "Jon Erickson",
+      "email": "jon@deschutesdesigngroup.com",
+      "homepage": "https://www.deschutesdesigngroup.com",
+      "role": "Owner"
+    }
+  ],
+  "homepage": "https://www.deschutesdesigngroup.com/",
+  "config": {
+    "vendor-dir": "interface/vendor"
+  },
+  "autoload": {
+    "psr-4": {
+      "Kreait\\": "interface/vendor/kreait/firebase-php/src/"
+    }
+  },
+  "require": {
+    "kreait/firebase-php": "^4.40"
+  }
+}

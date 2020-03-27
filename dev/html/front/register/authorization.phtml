@@ -1,0 +1,16 @@
+<ips:template parameters="$form" />
+<div class="ipsSpacer_both">
+    <h1 class='ipsType_veryLarge ipsType_center'>{lang='firebase_authorization'}</h1>
+    <p class='ipsType_large ipsType_center ipsType_light'>{lang="firebase_authorization_desc"}</p>
+</div>
+<div class='ipsBox ipsPad ipsType_center'>
+    <span class="ipsType_sectionHead">{lang="firebase_authorization_message"}</span>
+    <hr class="ipsHr">
+    <ul class="ipsDataList ipsSpaver_bottom">
+        <li><pre>View your email address</pre></li>
+        <li><pre>View your display name</pre></li>
+    </ul>
+    <div class="ipsSpacer_top">
+        {$form|raw}
+    </div>
+</div>

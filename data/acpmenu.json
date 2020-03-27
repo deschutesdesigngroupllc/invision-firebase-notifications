@@ -1,0 +1,16 @@
+{
+    "settings": {
+        "settings": {
+            "tab": "firebase",
+            "controller": "settings",
+            "do": "",
+            "restriction": "settings_manage"
+        },
+        "logs": {
+            "tab": "firebase",
+            "controller": "logs",
+            "do": "",
+            "restriction": "logs_manage"
+        }
+    }
+}

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<theme name="Default" author_name="Invision Power Services, Inc" author_url="https://www.invisioncommunity.com">
+ <template template_group="logs" template_name="log" template_data="$log" template_location="admin" template_app="firebase"><![CDATA[<div class="ipsSpacer_bottom">
+    <div class='ipsSpacer_top ipsSpacer_half'>
+        <div class="ipsTruncate ipsTruncate_line">
+            <h2 class="ipsType_reset ipsSpacer_half ipsSpacer_bottom">{expression="json_decode($log->notification,TRUE)['title']"}</h2>
+            <p class="ipsType_light">{expression="json_decode($log->notification,TRUE)['body']"}</p>
+            <p class="ipsText_light">{datetime="$log->date"}</p>
+        </div>
+    </div>
+</div>
+<div class='ipsPos_left'>
+    <div class='ipsContained ipsSpacer_bottom ipsType_noBreak'>
+
+    </div>
+</div>
+<div class="ipsSpacer_bottom">
+    <h3 class="ipsType_minorHeading">{lang="log_message"}</h3>
+    <textarea rows="10" style="font-family: monospace;">{$log->message}</textarea>
+</div>
+<div class="ipsSpacer_bottom">
+    <h3 class="ipsType_minorHeading">{lang="log_recipient"}</h3>
+    <textarea rows="4" style="font-family: monospace;">{$log->recipient}</textarea>
+</div>
+<div class="ipsSpacer_bottom">
+    <h3 class="ipsType_minorHeading">{lang="log_response"}</h3>
+    <textarea rows="4" style="font-family: monospace;">{$log->response}</textarea>
+</div>]]></template>
+ <template template_group="register" template_name="authorization" template_data="$form" template_location="front" template_app="firebase"><![CDATA[<div class="ipsSpacer_both">
+    <h1 class='ipsType_veryLarge ipsType_center'>{lang='firebase_authorization'}</h1>
+    <p class='ipsType_large ipsType_center ipsType_light'>{lang="firebase_authorization_desc"}</p>
+</div>
+<div class='ipsBox ipsPad ipsType_center'>
+    <span class="ipsType_sectionHead">{lang="firebase_authorization_message"}</span>
+    <hr class="ipsHr">
+    <ul class="ipsDataList ipsSpaver_bottom">
+        <li><pre>View your email address</pre></li>
+        <li><pre>View your display name</pre></li>
+    </ul>
+    <div class="ipsSpacer_top">
+        {$form|raw}
+    </div>
+</div>]]></template>
+ <template template_group="settings" template_name="settings" template_data="$form" template_location="admin" template_app="firebase">{$form|raw}
+</template>
+ <template template_group="settings" template_name="signedUp" template_data="" template_location="front" template_app="firebase"><![CDATA[<h2 class="ipsType_sectionHead">{lang="__app_firebase_push"}</h2>
+<hr class="ipsHr">
+<p class="ipsType_minorHeading ipsSpacer_bottom">{lang="firebase_unregister_signedup"}</p>
+<a href='{url="app=firebase&module=settings&controller=register&do=unregister" seoTemplate="firebase_unregister"}' class="ipsButton ipsSpacing_bottom ipsSocial ipsSocial_google ipsType_center" style="background-color: #4285F4; min-width: 332px"">
+    <span class="ipsSocial_icon">
+        <i class="fa fa-google"></i>
+    </span>
+    <span class="ipsSocial_text" style="min-width: 300px;">{lang="firebase_unregister"}</span>
+</a>
+
+]]></template>
+ <template template_group="settings" template_name="signupButton" template_data="$instructions=NULL" template_location="front" template_app="firebase"><![CDATA[<h2 class="ipsType_sectionHead">{lang="__app_firebase_push"}</h2>
+<hr class="ipsHr">
+    <a data-ipsDialog data-ipsDialog-size="narrow" data-ipsDialog-title="{lang='firebase_register'}" data-ipsDialog-content="#registration_instructions" class="ipsButton ipsSpacing_bottom ipsSocial ipsSocial_google ipsType_center" style="background-color: #4285F4; min-width: 332px"">
+    <span class="ipsSocial_icon">
+        <i class="fa fa-google"></i>
+    </span>
+    <span class="ipsSocial_text" style="min-width: 300px;">{lang="firebase_register"}</span>
+</a>
+<div id="registration_instructions" class="ipsJS_hide ipsPad ipsAreaBackground_light ipsType_contained">
+    <div class="">
+        <h2 class="ipsType_sectionHead">Instructions:</h2>
+        <div class="ipsType_richText ipsType_break">{$instructions|raw}</div>
+    </div>
+</div>
+]]></template>
+</theme>

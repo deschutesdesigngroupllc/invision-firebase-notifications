@@ -1,0 +1,17 @@
+{
+  "topLevel": "",
+  "pages": {
+    "firebase_register": {
+      "friendly": "firebase/register",
+      "real": "app=firebase&module=settings&controller=register"
+    },
+    "firebase_unregister": {
+      "friendly": "firebase/unregister",
+      "real": "app=firebase&module=settings&controller=register&do=unregister"
+    },
+    "firebase_settings": {
+      "friendly": "firebase/settings",
+      "real": "app=firebase&module=settings&controller=settings"
+    }
+  }
+}

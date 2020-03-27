@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<language>
+ <app key="firebase" version="10002">
+  <word key="__app_firebase" js="0">Firebase Notifications</word>
+  <word key="__app_firebase_push" js="0">Push Notifications</word>
+  <word key="module__firebase_settings" js="0">Settings</word>
+  <word key="menutab__firebase" js="0">Firebase</word>
+  <word key="menutab__firebase_icon" js="0">google</word>
+  <word key="menu__firebase_settings" js="0">Configuration</word>
+  <word key="menu__firebase_settings_settings" js="0">Settings</word>
+  <word key="menu__firebase_settings_logs" js="0">Logs</word>
+  <word key="member_notifications_firebase" js="0">Push Notification</word>
+  <word key="firebase_google_service_account_header" js="0">Firebase Project Settings</word>
+  <word key="firebase_google_service_account_message" js="0"><![CDATA[Once you've create a Web Application project in the Firebase Console, please update the settings below that can be obtain from the Project Console. Additional documentation can be found <a target="_blank" href="https://firebase.google.com/docs/projects/learn-more">here</a>.]]></word>
+  <word key="firebase_google_service_account" js="0">Google Service Account</word>
+  <word key="firebase_google_service_account_desc" js="0">Upload your Google Service Account credentials that can be found in your Project Settings. The Service Account must be a &quot;Firebase Admin SDK&quot; account.</word>
+  <word key="firebase_database_header" js="0">Database Settings</word>
+  <word key="firebase_database_message" js="0">Firebase notifications work by retrieving a list of stored registration tokens in your Firebase Realtime Database. Please fill out the correct database keys below so that Invision Power Board can properly query your database for the registration tokens. Your Realtime Database should be constructed following the schema below:</word>
+  <word key="firebase_database_message_schema" js="0"><![CDATA[<div class="ipsAreaBackground ipsPad"><div class="ipsPad" style="background-color: white;"><span style="font-family:courier new,courier,monospace;">{ "database_key" : [ { "uid" : { "datbase_token_key" : "registration_token" } } ] }</span></div></div>]]></word>
+  <word key="firebase_database_key" js="0">Database Key</word>
+  <word key="firebase_database_key_desc" js="0">Please enter the database key where the list of registration tokens is stored in.</word>
+  <word key="firebase_database_column_key" js="0">Database Token Key</word>
+  <word key="firebase_database_column_key_desc" js="0">Please enter the key within the database associated with the stored registration token.</word>
+  <word key="firebase_notification_header" js="0">Notification Settings</word>
+  <word key="firebase_notification_title_default" js="0">Invision Power Board Notification</word>
+  <word key="firebase_notification_body_default" js="0">You have received a new notification.</word>
+  <word key="firebase_notification_title" js="0">Notification Title</word>
+  <word key="firebase_notification_title_desc" js="0">The title that will be at the top of every notification.</word>
+  <word key="firebase_registration_instructions_header" js="0">Registration Settings</word>
+  <word key="firebase_registration_instructions_message" js="0">When you enable this application, a tab will appear in the user's Account Settings with a description of whether or not they are currently registered for notifications through the Firebase Application. If they are not currently registered, you can provide them instructions on how to register below.</word>
+  <word key="firebase_registration_instructions" js="0">Registration Instructions</word>
+  <word key="firebase_unregister_redirect" js="0">You have been successfully unregistered for notifications. Please visit your Account Settings to re-register.</word>
+  <word key="firebase_unregister_signedup" js="0">You are currently signed up to receive push notifications.</word>
+  <word key="firebase_unregister" js="0">Unregister for Push Notifications</word>
+  <word key="firebase_authorization" js="0">Registration Authorization</word>
+  <word key="firebase_authorization_desc" js="0">Allow this website to create an account on your behalf to receive notifications.</word>
+  <word key="firebase_authorization_message" js="0">Our notification app would like access to:</word>
+  <word key="firebase_authorize" js="0">Authorize Registration</word>
+  <word key="firebase_cancel" js="0">Cancel</word>
+  <word key="firebase_registration_success" js="0">You have been successfully signed up to receive notifications.</word>
+  <word key="firebase_register" js="0">Register for Push Notifications</word>
+  <word key="notifications__firebase_TestNotification" js="0">Firebase Notifications</word>
+  <word key="notifications__system_notification" js="0">System Notifications</word>
+  <word key="notifications__system_notification_text" js="0">This is a test notification</word>
+  <word key="mailsub__firebase_notification_system_notification" js="0">Firebase System Notification</word>
+  <word key="task__updateRegistrationTokens" js="0">Searches the Firebase Database for users and their registration tokens, storing them locally here.</word>
+  <word key="task__pruneLogs" js="0">Removes the notification logs.</word>
+  <word key="firebase_logs" js="0">Logs</word>
+  <word key="firebase_log" js="0">Log</word>
+  <word key="log_notification" js="0">Notification</word>
+  <word key="log_response" js="0">Response</word>
+  <word key="log_recipient" js="0">Recipient</word>
+  <word key="firebase_log_prune_settings" js="0">Prune Settings</word>
+ </app>
+</language>

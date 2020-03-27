@@ -1,0 +1,26 @@
+[
+    {
+        "key": "firebase_database_column_key",
+        "default": ""
+    },
+    {
+        "key": "firebase_database_key",
+        "default": ""
+    },
+    {
+        "key": "firebase_google_service_account",
+        "default": ""
+    },
+    {
+        "key": "firebase_log_prune_settings",
+        "default": ""
+    },
+    {
+        "key": "firebase_notification_title",
+        "default": ""
+    },
+    {
+        "key": "firebase_registration_instructions",
+        "default": ""
+    }
+]
