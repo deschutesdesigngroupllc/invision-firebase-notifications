@@ -72,6 +72,29 @@ class _settings extends \IPS\Dispatcher\Controller
 		$form->addMessage( 'firebase_registration_instructions_message' );
 		$form->add( new \IPS\Helpers\Form\Editor( 'firebase_registration_instructions', \IPS\Settings::i()->firebase_registration_instructions, FALSE, array( 'app' => 'firebase', 'key' => 'RegistrationInstructions', 'autoSaveKey' => 'firebase_registration_instructions', 'attachIds' => array( 1, NULL, NULL ) ) ) );
 
+		// Device Specific Settings
+		$form->addHeader( 'firebase_device_header' );
+		$form->addMessage( 'firebase_device_message' );
+		$form->add( new \IPS\Helpers\Form\YesNo( 'firebase_device_apple', \IPS\Settings::i()->firebase_device_apple, TRUE, array( 'togglesOn' => array( 'firebase_device_apple_priority', 'firebase_device_apple_topic', 'firebase_device_apple_expiration', 'firebase_device_apple_collapse', 'firebase_device_apple_push_type' ) ) ) );
+		$form->add( new \IPS\Helpers\Form\Number( 'firebase_device_apple_priority', \IPS\Settings::i()->firebase_device_apple_priority, FALSE, array( 'min' => 5, 'max' => 10 ), NULL, NULL, NULL, 'firebase_device_apple_priority' ) );
+		$form->add( new \IPS\Helpers\Form\Text( 'firebase_device_apple_topic', \IPS\Settings::i()->firebase_device_apple_topic, FALSE, array(), NULL, NULL, NULL, 'firebase_device_apple_topic' ) );
+		$form->add( new \IPS\Helpers\Form\Number( 'firebase_device_apple_expiration', \IPS\Settings::i()->firebase_device_apple_expiration, FALSE, array( 'min' => 0 ), NULL, NULL, NULL, 'firebase_device_apple_expiration' ) );
+		$form->add( new \IPS\Helpers\Form\Text( 'firebase_device_apple_collapse', \IPS\Settings::i()->firebase_device_apple_collapse, FALSE, array(), NULL, NULL, NULL, 'firebase_device_apple_collapse' ) );
+		$form->add( new \IPS\Helpers\Form\Select( 'firebase_device_apple_push_type', \IPS\Settings::i()->firebase_device_apple_push_type, FALSE, array( 'options' => array( 'alert' => 'Alert', 'background' => 'Background', 'voip' => 'VOIP', 'complication' => 'Complication', 'fileprovider' => 'File Provider', 'mdm' => 'MDM' ) ), NULL, NULL, NULL, 'firebase_device_apple_push_type' ) );
+		$form->add( new \IPS\Helpers\Form\YesNo( 'firebase_device_android', \IPS\Settings::i()->firebase_device_android, TRUE, array( 'togglesOn' => array( 'firebase_device_android_ttl', 'firebase_device_android_clickaction', 'firebase_device_android_priority', 'firebase_device_android_restricted_package_name', 'firebase_device_android_icon', 'firebase_device_android_color', 'firebase_device_android_tag', 'firebase_device_android_collapse_key' ) ) ) );
+		$form->add( new \IPS\Helpers\Form\Select( 'firebase_device_android_priority', \IPS\Settings::i()->firebase_device_android_priority, FALSE, array( 'options' => array( 'normal' => 'NORMAL', 'high' => 'HIGH' ) ), NULL, NULL, NULL, 'firebase_device_android_priority' ) );
+		$form->add( new \IPS\Helpers\Form\Number( 'firebase_device_android_ttl', \IPS\Settings::i()->firebase_device_android_ttl, FALSE, array( 'min' => 0, 'max' => 2419200 ), NULL, NULL, NULL, 'firebase_device_android_ttl' ) );
+		$form->add( new \IPS\Helpers\Form\Text( 'firebase_device_android_restricted_package_name', \IPS\Settings::i()->firebase_device_android_restricted_package_name, FALSE, array(), NULL, NULL, NULL, 'firebase_device_android_restricted_package_name' ) );
+		$form->add( new \IPS\Helpers\Form\Text( 'firebase_device_android_clickaction', \IPS\Settings::i()->firebase_device_android_clickaction, FALSE, array(), NULL, NULL, NULL, 'firebase_device_android_clickaction' ) );
+		$form->add( new \IPS\Helpers\Form\Text( 'firebase_device_android_icon', \IPS\Settings::i()->firebase_device_android_icon, FALSE, array(), NULL, NULL, NULL, 'firebase_device_android_icon' ) );
+		$form->add( new \IPS\Helpers\Form\Color( 'firebase_device_android_color', \IPS\Settings::i()->firebase_device_android_color, FALSE, array(), NULL, NULL, NULL, 'firebase_device_android_color' ) );
+		$form->add( new \IPS\Helpers\Form\Text( 'firebase_device_android_tag', \IPS\Settings::i()->firebase_device_android_tag, FALSE, array(), NULL, NULL, NULL, 'firebase_device_android_tag' ) );
+		$form->add( new \IPS\Helpers\Form\Text( 'firebase_device_android_collapse_key', \IPS\Settings::i()->firebase_device_android_collapse_key, FALSE, array(), NULL, NULL, NULL, 'firebase_device_android_collapse_key' ) );
+
+		// Additional Options
+		$form->addHeader( 'firebase_options_header' );
+		$form->add( new \IPS\Helpers\Form\Text( 'firebase_options_analytics_label', \IPS\Settings::i()->firebase_options_analytics_label, FALSE ) );
+
 		// If the form has been submitted
 		if ( $values = $form->values() )
 		{

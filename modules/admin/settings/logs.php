@@ -45,6 +45,11 @@ class _logs extends \IPS\Dispatcher\Controller
 
 		// Table parsers
 		$table->parsers = array(
+			'notification' => function( $val )
+			{
+				// Return the date
+				return json_decode( $val, TRUE )['body'];
+			},
 			'date' => function( $val )
 			{
 				// Return the date

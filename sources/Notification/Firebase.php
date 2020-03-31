@@ -114,9 +114,34 @@ class _Firebase extends \IPS\Notification
 									// Create our notification
 									$notification = Notification::create( $title, $body );
 
+									// Compose our data load
+									$data = array( 'url' => $url ? $url->__toString() : NULL );
+									$options = \IPS\Settings::i()->firebase_options_analytics_label != NULL ? array( 'analytics_label' => \IPS\Settings::i()->firebase_options_analytics_label ) : NULL;
+
 									// Send a notification
 									$messaging = \IPS\firebase\Manager\Firebase::i()->factory()->createMessaging();
-									$message = CloudMessage::withTarget( 'token', $token )->withNotification( $notification )->withData( array( 'url' => $url ? $url->__toString() : NULL ) );
+									$message = CloudMessage::withTarget( 'token', $token )->withNotification( $notification )->withData( $data );
+
+									// If we want to attach an apple configuration
+									if ( \IPS\Settings::i()->firebase_device_apple )
+									{
+										// Add the apple configuration
+										$message= $message->withApnsConfig( $this->addAppleConfiguration( $notification, $data, $options ) );
+									}
+
+									// If we want to attach an android configuration
+									if ( \IPS\Settings::i()->firebase_device_android )
+									{
+										// Add the android configuration
+										$message= $message->withAndroidConfig( $this->addAndroidConfiguration( $notification, $data, $options ) );
+									}
+
+									// If we have FCM options
+									if ( $options )
+									{
+										// Add the FCM options
+										$message= $message->withFcmOptions( $options );
+									}
 
 									// Send message
 									$response = $messaging->send( $message );
@@ -146,7 +171,7 @@ class _Firebase extends \IPS\Notification
 								catch ( MessagingException $exception )
 								{
 									// Log the error
-									\IPS\Log::log( sprintf( 'Messaging Error: %s', $exception->getMessage() ), 'firebase' );
+									\IPS\Log::log( sprintf( 'Messaging Error: %s | Code: %s', $exception->getMessage(), $exception->getCode() ), 'firebase' );
 								}
 
 								// General error
@@ -161,6 +186,102 @@ class _Firebase extends \IPS\Notification
 				}
 			}
 		}
+	}
+
+	/**
+	 * Compose an Apple specific configuration
+	 *
+	 * @param  Notification  $notification
+	 * @param  array         $data
+	 * @param  array         $options
+	 */
+	protected function addAppleConfiguration( Notification $notification, $data = array(), $options = array() )
+	{
+		// Create the config
+		$config = array(
+			'headers' => [
+				'apns-priority' => \IPS\Settings::i()->firebase_device_apple_priority,
+				'apns-push-type' => \IPS\Settings::i()->firebase_device_apple_push_type,
+			],
+			'payload' => [
+				'aps' => [
+					'alert' => [
+						'title' => $notification->title(),
+						'body' => $notification->body()
+					]
+				]
+			]
+		);
+
+		// Attach headers
+		if ( \IPS\Settings::i()->firebase_device_apple_collapse != NULL )
+		{
+			// Add header
+			$config['headers']['apns-collapse-id'] = \IPS\Settings::i()->firebase_device_apple_collapse;
+		}
+
+		// Attach headers
+		if ( \IPS\Settings::i()->firebase_device_apple_topic != NULL )
+		{
+			// Add header
+			$config['headers']['apns-topic'] = \IPS\Settings::i()->firebase_device_apple_topic;
+		}
+
+		// Attach headers
+		if ( \IPS\Settings::i()->firebase_device_apple_expiration != 0 )
+		{
+			// Add header
+			$config['headers']['apns-expiration'] = strtotime( '+'. \IPS\Settings::i()->firebase_device_apple_expiration . ' days', time() );
+		}
+
+		// If we have FCM options
+		if ( $options )
+		{
+			// Add options
+			$config['fcm_options'] = $options;
+		}
+
+		// Return the config
+		return $config;
+	}
+
+	/**
+	 * Compose an Android specific notification
+	 *
+	 * @param  Notification  $notification
+	 * @param  array         $data
+	 * @param  array         $options
+	 *
+	 * @return array
+	 */
+	protected function addAndroidConfiguration( Notification $notification, $data = array(), $options = array() )
+	{
+		// Create the config
+		$config = array(
+			'ttl' => \IPS\Settings::i()->firebase_device_android_ttl . 's',
+			'priority' => \IPS\Settings::i()->firebase_device_android_priority,
+			'restricted_package_name' => \IPS\Settings::i()->firebase_device_android_restricted_package_name,
+			'collapse_key' => \IPS\Settings::i()->firebase_device_android_collapse_key,
+			'notification' => [
+				'title' => $notification->title(),
+				'body' => $notification->body(),
+				'click_action' => \IPS\Settings::i()->firebase_device_android_clickaction,
+				'icon' => \IPS\Settings::i()->firebase_device_android_icon,
+				'color' => \IPS\Settings::i()->firebase_device_android_color,
+				'tag' => \IPS\Settings::i()->firebase_device_android_tag,
+			],
+			'data' => $data
+		);
+
+		// If we have FCM options
+		if ( $options )
+		{
+			// Add options
+			$config['fcm_options'] = $options;
+		}
+
+		// Return the config
+		return $config;
 	}
 
 	/**

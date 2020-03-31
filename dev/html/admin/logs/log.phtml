@@ -8,20 +8,17 @@
         </div>
     </div>
 </div>
-<div class='ipsPos_left'>
-    <div class='ipsContained ipsSpacer_bottom ipsType_noBreak'>
-
+<div data-controller="firebase.admin.logs.settings">
+    <div class="ipsSpacer_bottom">
+        <h3 class="ipsType_minorHeading">{lang="log_message"}</h3>
+        <pre class="prettyprint" id="message" style="min-height: 50px; background-color: white; white-space: pre-wrap;">{$log->message}</pre>
     </div>
-</div>
-<div class="ipsSpacer_bottom">
-    <h3 class="ipsType_minorHeading">{lang="log_message"}</h3>
-    <textarea rows="10" style="font-family: monospace;">{$log->message}</textarea>
-</div>
-<div class="ipsSpacer_bottom">
-    <h3 class="ipsType_minorHeading">{lang="log_recipient"}</h3>
-    <textarea rows="4" style="font-family: monospace;">{$log->recipient}</textarea>
-</div>
-<div class="ipsSpacer_bottom">
-    <h3 class="ipsType_minorHeading">{lang="log_response"}</h3>
-    <textarea rows="4" style="font-family: monospace;">{$log->response}</textarea>
+    <div class="ipsSpacer_bottom">
+        <h3 class="ipsType_minorHeading">{lang="log_recipient"}</h3>
+        <pre class="prettyprint lang-html" id="recipient" style="min-height: 50px; background-color: white;">{$log->recipient}</pre>
+    </div>
+    <div class="ipsSpacer_bottom">
+        <h3 class="ipsType_minorHeading">{lang="log_response"}</h3>
+        <pre class="prettyprint" id="response" style="min-height: 50px; background-color: white;">{$log->response}</pre>
+    </div>
 </div>
