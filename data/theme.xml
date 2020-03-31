@@ -9,22 +9,19 @@
         </div>
     </div>
 </div>
-<div class='ipsPos_left'>
-    <div class='ipsContained ipsSpacer_bottom ipsType_noBreak'>
-
+<div data-controller="firebase.admin.logs.settings">
+    <div class="ipsSpacer_bottom">
+        <h3 class="ipsType_minorHeading">{lang="log_message"}</h3>
+        <pre class="prettyprint" id="message" style="min-height: 50px; background-color: white; white-space: pre-wrap;">{$log->message}</pre>
     </div>
-</div>
-<div class="ipsSpacer_bottom">
-    <h3 class="ipsType_minorHeading">{lang="log_message"}</h3>
-    <textarea rows="10" style="font-family: monospace;">{$log->message}</textarea>
-</div>
-<div class="ipsSpacer_bottom">
-    <h3 class="ipsType_minorHeading">{lang="log_recipient"}</h3>
-    <textarea rows="4" style="font-family: monospace;">{$log->recipient}</textarea>
-</div>
-<div class="ipsSpacer_bottom">
-    <h3 class="ipsType_minorHeading">{lang="log_response"}</h3>
-    <textarea rows="4" style="font-family: monospace;">{$log->response}</textarea>
+    <div class="ipsSpacer_bottom">
+        <h3 class="ipsType_minorHeading">{lang="log_recipient"}</h3>
+        <pre class="prettyprint lang-html" id="recipient" style="min-height: 50px; background-color: white;">{$log->recipient}</pre>
+    </div>
+    <div class="ipsSpacer_bottom">
+        <h3 class="ipsType_minorHeading">{lang="log_response"}</h3>
+        <pre class="prettyprint" id="response" style="min-height: 50px; background-color: white;">{$log->response}</pre>
+    </div>
 </div>]]></template>
  <template template_group="register" template_name="authorization" template_data="$form" template_location="front" template_app="firebase"><![CDATA[<div class="ipsSpacer_both">
     <h1 class='ipsType_veryLarge ipsType_center'>{lang='firebase_authorization'}</h1>
@@ -41,6 +38,11 @@
         {$form|raw}
     </div>
 </div>]]></template>
+ <template template_group="settings" template_name="notConfigured" template_data="" template_location="front" template_app="firebase"><![CDATA[<h2 class="ipsType_sectionHead">{lang="firebase_not_configured_error"}</h2>
+<hr class="ipsHr">
+<p class="ipsType_minorHeading">{lang="firebase_not_configured"}</p>
+
+]]></template>
  <template template_group="settings" template_name="settings" template_data="$form" template_location="admin" template_app="firebase">{$form|raw}
 </template>
  <template template_group="settings" template_name="signedUp" template_data="" template_location="front" template_app="firebase"><![CDATA[<h2 class="ipsType_sectionHead">{lang="__app_firebase_push"}</h2>

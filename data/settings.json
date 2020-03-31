@@ -8,6 +8,66 @@
         "default": ""
     },
     {
+        "key": "firebase_device_android",
+        "default": "0"
+    },
+    {
+        "key": "firebase_device_android_clickaction",
+        "default": ""
+    },
+    {
+        "key": "firebase_device_android_collapse_key",
+        "default": ""
+    },
+    {
+        "key": "firebase_device_android_color",
+        "default": "#000000"
+    },
+    {
+        "key": "firebase_device_android_icon",
+        "default": ""
+    },
+    {
+        "key": "firebase_device_android_priority",
+        "default": "normal"
+    },
+    {
+        "key": "firebase_device_android_restricted_package_name",
+        "default": ""
+    },
+    {
+        "key": "firebase_device_android_tag",
+        "default": ""
+    },
+    {
+        "key": "firebase_device_android_ttl",
+        "default": "86400"
+    },
+    {
+        "key": "firebase_device_apple",
+        "default": "0"
+    },
+    {
+        "key": "firebase_device_apple_collapse",
+        "default": ""
+    },
+    {
+        "key": "firebase_device_apple_expiration",
+        "default": "0"
+    },
+    {
+        "key": "firebase_device_apple_priority",
+        "default": "10"
+    },
+    {
+        "key": "firebase_device_apple_push_type",
+        "default": "alert"
+    },
+    {
+        "key": "firebase_device_apple_topic",
+        "default": ""
+    },
+    {
         "key": "firebase_google_service_account",
         "default": ""
     },
@@ -17,6 +77,10 @@
     },
     {
         "key": "firebase_notification_title",
+        "default": ""
+    },
+    {
+        "key": "firebase_options_analytics_label",
         "default": ""
     },
     {

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <language>
- <app key="firebase" version="10002">
+ <app key="firebase" version="10004">
   <word key="__app_firebase" js="0">Firebase Notifications</word>
   <word key="__app_firebase_push" js="0">Push Notifications</word>
   <word key="module__firebase_settings" js="0">Settings</word>
@@ -12,6 +12,7 @@
   <word key="member_notifications_firebase" js="0">Push Notification</word>
   <word key="firebase_google_service_account_header" js="0">Firebase Project Settings</word>
   <word key="firebase_google_service_account_message" js="0"><![CDATA[Once you've create a Web Application project in the Firebase Console, please update the settings below that can be obtain from the Project Console. Additional documentation can be found <a target="_blank" href="https://firebase.google.com/docs/projects/learn-more">here</a>.]]></word>
+  <word key="firebase_google_service_account_message_error" js="0">The Google Service Account credentials you have uploaded are not correct. Please make sure they are Service Account credentials for the Firebase Admin SDK.</word>
   <word key="firebase_google_service_account" js="0">Google Service Account</word>
   <word key="firebase_google_service_account_desc" js="0">Upload your Google Service Account credentials that can be found in your Project Settings. The Service Account must be a &quot;Firebase Admin SDK&quot; account.</word>
   <word key="firebase_database_header" js="0">Database Settings</word>
@@ -29,6 +30,41 @@
   <word key="firebase_registration_instructions_header" js="0">Registration Settings</word>
   <word key="firebase_registration_instructions_message" js="0">When you enable this application, a tab will appear in the user's Account Settings with a description of whether or not they are currently registered for notifications through the Firebase Application. If they are not currently registered, you can provide them instructions on how to register below.</word>
   <word key="firebase_registration_instructions" js="0">Registration Instructions</word>
+  <word key="firebase_device_header" js="0">Device Specific Settings</word>
+  <word key="firebase_device_message" js="0">Notifications can include specific configurations for individual targets such as Android and iPhone that may be leveraged from within your Firebase application.</word>
+  <word key="firebase_device_apple" js="0">Use Apple Configuration</word>
+  <word key="firebase_device_apple_desc" js="0">Include configuration settings for the Apple Push Notification Service (APNS).</word>
+  <word key="firebase_device_apple_priority" js="0">Priority</word>
+  <word key="firebase_device_apple_priority_desc" js="0">The priority of the notification. Specify 10 to send the notification immediately. Specify 5 to send the notification based on power considerations on the user’s device.</word>
+  <word key="firebase_device_android" js="0">Use Android Configuration</word>
+  <word key="firebase_device_android_desc" js="0">Include configuration settings for Android Notifications.</word>
+  <word key="firebase_device_android_ttl" js="0">Time-To-Live</word>
+  <word key="firebase_device_android_ttl_desc" js="0">How long (in seconds) the message should be kept in FCM storage if the device is offline. The maximum time to live supported is 4 weeks, and the default value is 4 weeks if not set.</word>
+  <word key="firebase_device_android_clickaction" js="0">Click Action</word>
+  <word key="firebase_device_android_clickaction_desc" js="0">The action associated with a user click on the notification. If specified, an activity with a matching intent filter is launched when a user clicks on the notification.</word>
+  <word key="firebase_device_android_priority" js="0">Priority</word>
+  <word key="firebase_device_android_priority_desc" js="0">The notification priority</word>
+  <word key="firebase_device_android_restricted_package_name" js="0">Restricted Package Name</word>
+  <word key="firebase_device_android_restricted_package_name_desc" js="0">Package name of the application where the registration token must match in order to receive the message.</word>
+  <word key="firebase_device_android_icon" js="0">Icon</word>
+  <word key="firebase_device_android_icon_desc" js="0">The notification's icon. Sets the notification icon to myicon for drawable resource myicon. If you don't send this key in the request, FCM displays the launcher icon specified in your app manifest.</word>
+  <word key="firebase_device_android_color" js="0">Color</word>
+  <word key="firebase_device_android_color_desc" js="0">The notification's icon color, expressed in #rrggbb format.</word>
+  <word key="firebase_device_android_tag" js="0">Tag</word>
+  <word key="firebase_device_android_tag_desc" js="0">Identifier used to replace existing notifications in the notification drawer. If not specified, each request creates a new notification. If specified and a notification with the same tag is already being shown, the new notification replaces the existing one in the notification drawer.</word>
+  <word key="firebase_options_header" js="0">Additional Options</word>
+  <word key="firebase_options_analytics_label" js="0">Analytics Label</word>
+  <word key="firebase_options_analytics_label_desc" js="0">Label associated with the message's analytics data.</word>
+  <word key="firebase_device_apple_topic" js="0">Topic</word>
+  <word key="firebase_device_apple_topic_desc" js="0">The topic for the notification. In general, the topic is your app’s bundle ID, but it may have a suffix based on the push notification’s type.</word>
+  <word key="firebase_device_apple_expiration" js="0">Expiration</word>
+  <word key="firebase_device_apple_expiration_desc" js="0">The date at which the notification is no longer valid. Please enter the number of days beyond when the notification is sent to expire the notification. Enter 0 to send the notification once.</word>
+  <word key="firebase_device_apple_collapse" js="0">Collapse ID</word>
+  <word key="firebase_device_apple_collapse_desc" js="0">An identifier you use to coalesce multiple notifications into a single notification for the user. Typically, each notification request causes a new notification to be displayed on the user’s device. When sending the same notification more than once, use the same value in this header to coalesce the requests. The value of this key must not exceed 64 bytes.</word>
+  <word key="firebase_device_android_collapse_key" js="0">Collapse Key</word>
+  <word key="firebase_device_android_collapse_key_desc" js="0">An identifier of a group of messages that can be collapsed, so that only the last message gets sent when delivery can be resumed. A maximum of 4 different collapse keys is allowed at any given time.</word>
+  <word key="firebase_device_apple_push_type" js="0">Push Type</word>
+  <word key="firebase_device_apple_push_type_desc" js="0"><![CDATA[The value of this field must accurately reflect the contents of your notification’s payload. If there is a mismatch, or if the header is missing on required systems, APNs may return an error, delay the delivery of the notification, or drop it altogether. More information <a target="_blank" href="https://developer.apple.com/documentation/usernotifications/setting_up_a_remote_notification_server/sending_notification_requests_to_apns">here</a>.]]></word>
   <word key="firebase_unregister_redirect" js="0">You have been successfully unregistered for notifications. Please visit your Account Settings to re-register.</word>
   <word key="firebase_unregister_signedup" js="0">You are currently signed up to receive push notifications.</word>
   <word key="firebase_unregister" js="0">Unregister for Push Notifications</word>
@@ -39,6 +75,8 @@
   <word key="firebase_cancel" js="0">Cancel</word>
   <word key="firebase_registration_success" js="0">You have been successfully signed up to receive notifications.</word>
   <word key="firebase_register" js="0">Register for Push Notifications</word>
+  <word key="firebase_not_configured" js="0">Push Notifications have not been set up yet. Please contact a site administrator.</word>
+  <word key="firebase_not_configured_error" js="0">Error</word>
   <word key="notifications__firebase_TestNotification" js="0">Firebase Notifications</word>
   <word key="notifications__system_notification" js="0">System Notifications</word>
   <word key="notifications__system_notification_text" js="0">This is a test notification</word>
