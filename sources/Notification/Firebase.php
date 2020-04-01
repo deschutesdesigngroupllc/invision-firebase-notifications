@@ -18,7 +18,6 @@ use \Kreait\Firebase\Exception\Messaging\AuthenticationError;
 use \Kreait\Firebase\Exception\InvalidArgumentException;
 use \Kreait\Firebase\Exception\MessagingException;
 use \Kreait\Firebase\Exception\FirebaseException;
-use Kreait\Firebase\Http\Responses;
 
 /* To prevent PHP errors (extending class does not exist) revealing path */
 if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
@@ -179,6 +178,27 @@ class _Firebase extends \IPS\Notification
 								{
 									// Log the error
 									\IPS\Log::log( sprintf( 'Firebase Error: %s', $exception->getMessage() ), 'firebase' );
+								}
+
+								// Notification errors
+								catch ( \RuntimeException $exception )
+								{
+									// Log the error
+									\IPS\Log::log( sprintf( 'Notification Error: %s', $exception ), 'firebase' );
+								}
+
+								// Catch any other errors
+								catch ( \OutOfRangeException $exception )
+								{
+									// Log the error
+									\IPS\Log::log( sprintf( 'Database Error: %s', $exception ), 'firebase' );
+								}
+
+								// Catch any other errors
+								catch ( \Exception $exception )
+								{
+									// Log the error
+									\IPS\Log::log( $exception, 'firebase' );
 								}
 							}
 						}
