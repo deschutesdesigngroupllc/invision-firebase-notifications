@@ -9,12 +9,21 @@ $lang = array(
 	// Modules
 	'module__firebase_settings' => 'Settings',
 
+	// ACP Restrictions
+	'r__notification' => 'Notifications',
+	'r__notification_manage' => 'Can send a push notification?',
+	'r__logs' => 'Logs',
+	'r__logs_manage' => 'Can view logs?',
+	'r__logs_prune_settings' => 'Can adjust prune settings?',
+
 	// Menu
 	'menutab__firebase' => 'Firebase',
 	'menutab__firebase_icon' => 'google',
 	'menu__firebase_settings' => 'Configuration',
 	'menu__firebase_settings_settings' => 'Settings',
 	'menu__firebase_settings_logs' => 'Logs',
+	'menu__firebase_notifications' => 'Notifications',
+	'menu__firebase_notifications_notification' => 'Send Notification',
 
 	// Settings
 	'member_notifications_firebase' => 'Push Notification',
@@ -74,6 +83,26 @@ $lang = array(
 	'firebase_device_apple_push_type' => 'Push Type',
 	'firebase_device_apple_push_type_desc' => 'The value of this field must accurately reflect the contents of your notification’s payload. If there is a mismatch, or if the header is missing on required systems, APNs may return an error, delay the delivery of the notification, or drop it altogether. More information <a target="_blank" href="https://developer.apple.com/documentation/usernotifications/setting_up_a_remote_notification_server/sending_notification_requests_to_apns">here</a>.',
 
+	// Notifications
+	'firebase_send_notification' => 'Send Push Notification',
+	'notification_header' => 'Notification',
+	'notification_title' => 'Title',
+	'notification_title_desc' => 'The title of the notification, shown at the top. Leave blank to use the standard notification title in the settings.',
+	'notification_body' => 'Content',
+	'notification_body_desc' => 'The main body of the notification.',
+	'notification_target_header' => 'Target',
+	'notification_target' => 'Topic or Token',
+	'notification_target_desc' => 'Send this notification to a specific registration token or a subscription topic.',
+	'notification_token' => 'Registration Token',
+	'notification_token_desc' => 'Send the push notification to a specific device using their registration token.',
+	'notification_topic' => 'Topic',
+	'notification_topic_desc' => 'Send the push notification to user\'s subscribed to a specific to topic. Leave blank to send to all users.',
+	'notification_sent_successful' => 'Your notification has been successfully sent.',
+	'notification_sent_error' => 'There was an error while trying to send the notification. Please check your system logs for more information.',
+	'notification_data_header' => 'Data',
+	'notification_data' => 'Data',
+	'notification_data_desc' => 'Add key/value data to send with the notification.',
+
 	// Unregister
 	'firebase_unregister_redirect' => 'You have been successfully unregistered for notifications. Please visit your Account Settings to re-register.',
 	'firebase_unregister_signedup' => 'You are currently signed up to receive push notifications.',
@@ -109,4 +138,8 @@ $lang = array(
 	'log_response' => 'Response',
 	'log_recipient' => 'Recipient',
 	'firebase_log_prune_settings' => 'Prune Settings',
+
+	// Errors
+	'firebase_error' => 'Error',
+	'firebase_factory_error' => 'Your Firebase account has not been set up properly. Please make sure a valid Google Service Account has been uploaded on the Settings page.'
 );

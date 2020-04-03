@@ -12,7 +12,7 @@ if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 /**
  * Logs
  */
-class _logs extends \IPS\Dispatcher\Controller
+class _logs extends \IPS\firebase\Dispatcher\Controller
 {
 	/**
 	 * Execute
@@ -42,6 +42,7 @@ class _logs extends \IPS\Dispatcher\Controller
 		$table->sortBy = $table->sortBy ?: 'date';
 		$table->sortDirection = $table->sortDirection ?: 'desc';
 		$table->quickSearch = array( array( 'recipient' ), 'recipient' );
+		$table->rowClasses = array( 'notification' => array( 'ipsTable_wrap' ), 'response' => array( 'ipsTable_wrap' ) );
 
 		// Table parsers
 		$table->parsers = array(
