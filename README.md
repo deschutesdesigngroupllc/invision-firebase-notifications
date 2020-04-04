@@ -1,4 +1,7 @@
-# Push Notifications for Invision Board Board #### Powered by Firebase by Google A drop-in application built on top of Invision Power Board to allow push notifications to be sent to a Firebase enabled application.     
+# Push Notifications for Invision Board Board 
+#### Powered by Firebase by Google 
+
+A drop-in application built on top of Invision Power Board to allow push notifications to be sent to a Firebase enabled application.     
     
 This application works be reading data from your Firebase Realtime Database where FCM Registration Tokens are stored that associate your authenticated users with their devices. These registration tokens are then imported into IPB via a cron task and associated with the member within your IPB community. When a notification is sent from within IPB, all members that subscribe to the specific notification, via the IPB Notification Settings, will receive a push notification to their registered token/device.    
     
