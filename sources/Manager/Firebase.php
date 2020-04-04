@@ -2,8 +2,8 @@
 
 namespace IPS\firebase\Manager;
 
-use Kreait\Firebase\Factory;
-use Kreait\Firebase\Exception\InvalidArgumentException;
+use \Kreait\Firebase\Factory;
+use \Kreait\Firebase\Exception\InvalidArgumentException;
 
 /* To prevent PHP errors (extending class does not exist) revealing path */
 if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )

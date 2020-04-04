@@ -1,15 +1,5 @@
 <?php
 
-/**
- * @brief		Firebase Notifications Application Class
- * @author		<a href='https://www.deschutesdesigngroup.com'>Deschutes Design Group LLC</a>
- * @copyright	(c) 2019 Deschutes Design Group LLC
- * @package		Invision Community
- * @subpackage	Slack Notifications
- * @since		19 Jun 2019
- * @version
- */
-
 namespace IPS\firebase\Notification;
 
 use \Kreait\Firebase\Messaging\CloudMessage;
@@ -83,12 +73,13 @@ class _Firebase extends \IPS\Notification
 	public function sendAutomatedNotification( \IPS\Notification $notification )
 	{
 		// If we have recipients
-		if ( \count( $notification->recipients ) > 0 )
+		$recipients = iterator_to_array( $notification->recipients );
+		if ( \count( $recipients ) > 0 )
 		{
 			// Get member ids from recipients list
 			$member_ids = array_map( function ( $member ) {
 				return $member->member_id;
-			}, iterator_to_array( $notification->recipients ) );
+			}, $recipients );
 
 			// Create where statement
 			$where = array();
@@ -110,12 +101,13 @@ class _Firebase extends \IPS\Notification
 					// Loop through our tokens to send a notification
 					foreach ( $tokens as $member_id => $token )
 					{
-						// Load the member for the notification
-						$member = \IPS\Member::load( $member_id );
-
-						// If we get a member
-						if ( $member->member_id )
+						// Find the member in the recipients array
+						$index = array_search( $member_id, array_column( $recipients, 'member_id' ) );
+						if ( $index !== false )
 						{
+							// Get the member
+							$member = $recipients[$index];
+
 							// Get our notification data
 							$data = $this->_getNotificationData( $member, $notification );
 
