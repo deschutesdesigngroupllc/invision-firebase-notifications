@@ -103,7 +103,7 @@ class _Log extends \IPS\Node\Model implements \IPS\Node\Permissions
 	 *
 	 * @return |null
 	 */
-	public static function log( CloudMessage $cloudMessage, $response = array() )
+	public static function log( CloudMessage $cloudMessage, $recipient = NULL,  $response = array() )
 	{
 		// Anything to log?
 		if( !$cloudMessage )
@@ -120,7 +120,7 @@ class _Log extends \IPS\Node\Model implements \IPS\Node\Permissions
 		$log->date = time();
 		$log->notification = json_encode( $message['notification'] );
 		$log->message = json_encode( $cloudMessage );
-		$log->recipient = $message['token'];
+		$log->recipient = $recipient;
 		$log->response = json_encode( $response );
 		$log->save();
 	}

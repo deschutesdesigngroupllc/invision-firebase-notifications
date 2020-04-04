@@ -89,16 +89,19 @@ class firebase_hook_notification extends _HOOK_CLASS_
 		// Send the notification first so everything is done DB wise
 		$result = parent::send( $sentTo );
 
-		// Try and send a notification
-		try
+		// If the application is enabled
+		if ( \IPS\Application::load( 'firebase' )->enabled )
 		{
-			// Send the firebase notifications as well
-			$firebase = new \IPS\firebase\Notification\Firebase;
-			$firebase->sendAutomatedNotification( $this );
-		}
+			// Try and send a notification
+			try
+			{
+				// Send the firebase notifications as well
+				\IPS\firebase\Notification\Firebase::createFromNotification( $this )->send();
+			}
 
-		// Catch any errors
-		catch ( Exception $exception ) {}
+			// Catch any errors
+			catch ( Exception $exception ) {}
+		}
 
 		// Return the result
 		return $result;

@@ -1,9 +1,9 @@
 <ips:template parameters="$form, $response = NULL"/>
 {{if \IPS\Request::i()->form_submitted}}
-    {{if $response}}
-        <div class="ipsMessage ipsMessage_success">{lang="notification_sent_successful"}</div>
-    {{else}}
+    {{if $response instanceof \Exception }}
         <div class="ipsMessage ipsMessage_error">{lang="notification_sent_error"}</div>
+    {{else}}
+        <div class="ipsMessage ipsMessage_success">{lang="notification_sent_successful"}</div>
     {{endif}}
 {{endif}}
 {$form|raw}

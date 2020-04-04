@@ -10,16 +10,20 @@ if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 }
 
 /**
- * Class Controller
+ * Firebase Admin Class Controller
  */
 class _Controller extends \IPS\Dispatcher\Controller
 {
+	/**
+	 * Perform a check to make sure the factory class can
+	 * initialize properly. If not, we can't do anything!
+	 */
 	public function execute()
 	{
 		// Call parent
 		parent::execute();
 
-		// If factory hasnt been set up
+		// If factory hasn't been set up
 		if ( !\IPS\firebase\Manager\Firebase::i()->factory() )
 		{
 			// Show page

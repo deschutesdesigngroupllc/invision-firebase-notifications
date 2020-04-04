@@ -15,6 +15,13 @@ if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 class _notification extends \IPS\firebase\Dispatcher\Controller
 {
 	/**
+	 * Targets to send a push notification to
+	 */
+	const FIREBASE_TARGET_DEVICES_ALL = 0;
+	const FIREBASE_TARGET_DEVICES_SINGLE = 1;
+	const FIREBASE_TARGET_TOPIC = 2;
+
+	/**
 	 * Execute
 	 *
 	 * @return	void
@@ -44,12 +51,12 @@ class _notification extends \IPS\firebase\Dispatcher\Controller
 
 		// Notification
 		$form->addHeader( 'notification_header' );
-		$form->add( new \IPS\Helpers\Form\Text( 'notification_title' ) );
+		$form->add( new \IPS\Helpers\Form\Text( 'notification_title', NULL, TRUE ) );
 		$form->add( new \IPS\Helpers\Form\TextArea( 'notification_body', NULL, TRUE ) );
 
 		// Notification Target
 		$form->addHeader( 'notification_target_header' );
-		$form->add( new \IPS\Helpers\Form\YesNo( 'notification_target', FALSE, TRUE, array( 'togglesOn' => array( 'notification_token' ), 'togglesOff' => array( 'notification_topic' ) ) ) );
+		$form->add( new \IPS\Helpers\Form\Select( 'notification_target', NULL, TRUE, array( 'options' => array( self::FIREBASE_TARGET_DEVICES_ALL => 'Send to all devices', self::FIREBASE_TARGET_DEVICES_SINGLE => 'Send to a single device', self::FIREBASE_TARGET_TOPIC => 'Send to a topic' ), 'toggles' => array( 1 => array( 'notification_token' ), 2 => array( 'notification_topic' ) ) ) ) );
 		$form->add( new \IPS\Helpers\Form\Text( 'notification_token', NULL, FALSE, array(), NULL, NULL, NULL, 'notification_token' ) );
 		$form->add( new \IPS\Helpers\Form\Select( 'notification_topic', NULL, FALSE, array( 'options' => array_combine( array_values($topics), array_values($topics) ) ), NULL, NULL, NULL, 'notification_topic' ) );
 
@@ -82,9 +89,37 @@ class _notification extends \IPS\firebase\Dispatcher\Controller
 				}
 			}
 
+			// Switch between the targets
+			$messageType = NULL;
+			switch ( $values['notification_target'] )
+			{
+				// All devices
+				case self::FIREBASE_TARGET_DEVICES_ALL:
+
+					// Set values
+					$target = \IPS\firebase\Notification\Firebase::FIREBASE_MESSAGE_TYPE_TOKEN;
+					$value = iterator_to_array( \IPS\Db::i()->select( '*', 'firebase_users', array( 'registration_token IS NOT NULL' ) )->setKeyField( 'member_id' )->setValueField( 'registration_token' ) );
+					break;
+
+				// Just one device
+				case self::FIREBASE_TARGET_DEVICES_SINGLE:
+
+					// Set values
+					$target = \IPS\firebase\Notification\Firebase::FIREBASE_MESSAGE_TYPE_TOKEN;
+					$value = $values['notification_token'];
+					break;
+
+				// To a topic
+				case self::FIREBASE_TARGET_TOPIC:
+
+					// Set values
+					$target = \IPS\firebase\Notification\Firebase::FIREBASE_MESSAGE_TYPE_TOPIC;
+					$value = $values['notification_topic'];
+					break;
+			}
+
 			// Create our notification
-			$notification = new \IPS\firebase\Notification\Firebase();
-			$response = $notification->sendCustomNotification( $values['notification_title'], $values['notification_body'], $values['notification_topic'], $values['notification_token'], $data );
+			$response = \IPS\firebase\Notification\Firebase::create( $values['notification_title'], $values['notification_body'], $data )->withTarget( $target, $value )->send();
 		}
 
 		// Display
