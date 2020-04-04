@@ -19,11 +19,6 @@ class _settings extends \IPS\Dispatcher\Controller
 	 */
 	protected function manage()
 	{
-		// Send the firebase notifications as well
-		$notification = new \IPS\Notification( \IPS\Application::load('firebase'),'system_notification');
-		$notification->recipients->attach( \IPS\Member::loggedIn() );
-		$notification->send();
-
 		// Determine if the user has signed up
 		try
 		{

@@ -25,24 +25,6 @@ if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 class _Firebase extends \IPS\Notification
 {
 	/**
-	 * Firebase constructor
-	 * @throws AuthException
-	 */
-	public function __construct()
-	{
-		// Make sure we have our google service account credentials
-		if ( !\IPS\firebase\Manager\Firebase::i()->factory() )
-		{
-			// Log the error
-			$message = 'Firebase factory could not be created. Please make sure you have uploaded the correct Google Service Account file.';
-			\IPS\Log::log( sprintf( 'Authentication Error: %s', $message ), 'firebase' );
-
-			// Throw error
-			throw new AuthError($message );
-		}
-	}
-
-	/**
 	 * Send a custom notification
 	 *
 	 * @param $title
