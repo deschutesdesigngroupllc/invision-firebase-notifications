@@ -1,14 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <language>
- <app key="firebase" version="10004">
+ <app key="firebase" version="10006">
   <word key="__app_firebase" js="0">Firebase Notifications</word>
   <word key="__app_firebase_push" js="0">Push Notifications</word>
   <word key="module__firebase_settings" js="0">Settings</word>
+  <word key="r__notification" js="0">Notifications</word>
+  <word key="r__notification_manage" js="0">Can send a push notification?</word>
+  <word key="r__logs" js="0">Logs</word>
+  <word key="r__logs_manage" js="0">Can view logs?</word>
+  <word key="r__logs_prune_settings" js="0">Can adjust prune settings?</word>
   <word key="menutab__firebase" js="0">Firebase</word>
   <word key="menutab__firebase_icon" js="0">google</word>
   <word key="menu__firebase_settings" js="0">Configuration</word>
   <word key="menu__firebase_settings_settings" js="0">Settings</word>
   <word key="menu__firebase_settings_logs" js="0">Logs</word>
+  <word key="menu__firebase_notifications" js="0">Notifications</word>
+  <word key="menu__firebase_notifications_notification" js="0">Send Notification</word>
   <word key="member_notifications_firebase" js="0">Push Notification</word>
   <word key="firebase_google_service_account_header" js="0">Firebase Project Settings</word>
   <word key="firebase_google_service_account_message" js="0"><![CDATA[Once you've create a Web Application project in the Firebase Console, please update the settings below that can be obtain from the Project Console. Additional documentation can be found <a target="_blank" href="https://firebase.google.com/docs/projects/learn-more">here</a>.]]></word>
@@ -65,6 +72,26 @@
   <word key="firebase_device_android_collapse_key_desc" js="0">An identifier of a group of messages that can be collapsed, so that only the last message gets sent when delivery can be resumed. A maximum of 4 different collapse keys is allowed at any given time.</word>
   <word key="firebase_device_apple_push_type" js="0">Push Type</word>
   <word key="firebase_device_apple_push_type_desc" js="0"><![CDATA[The value of this field must accurately reflect the contents of your notification’s payload. If there is a mismatch, or if the header is missing on required systems, APNs may return an error, delay the delivery of the notification, or drop it altogether. More information <a target="_blank" href="https://developer.apple.com/documentation/usernotifications/setting_up_a_remote_notification_server/sending_notification_requests_to_apns">here</a>.]]></word>
+  <word key="firebase_send_notification" js="0">Send Push Notification</word>
+  <word key="notification_header" js="0">Notification</word>
+  <word key="notification_title" js="0">Title</word>
+  <word key="notification_title_desc" js="0">The title of the notification, shown at the top. Leave blank to use the standard notification title in the settings.</word>
+  <word key="notification_body" js="0">Content</word>
+  <word key="notification_body_desc" js="0">The main body of the notification.</word>
+  <word key="notification_target_header" js="0">Target</word>
+  <word key="notification_target" js="0">Target</word>
+  <word key="notification_target_desc" js="0">Send this notification to all devices, a single device or a subscription topic.</word>
+  <word key="notification_token" js="0">Registration Token</word>
+  <word key="notification_token_desc" js="0">Send the push notification to a specific device using their registration token.</word>
+  <word key="notification_topic" js="0">Topic</word>
+  <word key="notification_topic_desc" js="0">Send the push notification to users subscribed to a specific to topic. Leave blank to send to all users.</word>
+  <word key="notification_sent_successful" js="0">Your notification has been successfully sent.</word>
+  <word key="notification_sent_error" js="0">There was an error while trying to send some of the notification. Please check your system logs for more information. Notifications are sent in batches. Some may have been successful while others may have failed.</word>
+  <word key="notification_data_header" js="0">Data</word>
+  <word key="notification_data" js="0">Data</word>
+  <word key="notification_data_desc" js="0">Add key/value data to send with the notification.</word>
+  <word key="notification_all" js="0">All Devices</word>
+  <word key="notification_all_desc" js="0">Check to send notification to all registered devices. Leave unchecked to choose between an individual device or topic.</word>
   <word key="firebase_unregister_redirect" js="0">You have been successfully unregistered for notifications. Please visit your Account Settings to re-register.</word>
   <word key="firebase_unregister_signedup" js="0">You are currently signed up to receive push notifications.</word>
   <word key="firebase_unregister" js="0">Unregister for Push Notifications</word>
@@ -89,5 +116,7 @@
   <word key="log_response" js="0">Response</word>
   <word key="log_recipient" js="0">Recipient</word>
   <word key="firebase_log_prune_settings" js="0">Prune Settings</word>
+  <word key="firebase_error" js="0">Error</word>
+  <word key="firebase_factory_error" js="0">Your Firebase account has not been set up properly. Please make sure a valid Google Service Account has been uploaded on the Settings page.</word>
  </app>
 </language>

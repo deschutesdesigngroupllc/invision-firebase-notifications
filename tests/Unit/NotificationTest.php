@@ -2,14 +2,14 @@
 
 namespace IPS\firebase\Notification;
 
-use PHPUnit\Framework\TestCase;
+use IPS\firebase\Tests\UnitTestCase;
 
-class FirebaseNotificationTest extends TestCase
+class NotificationTest extends UnitTestCase
 {
 	public function testSendCustomNotification()
 	{
-	}
 
+	}
 
 	public function testSendAutomatedNotification()
 	{

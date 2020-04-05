@@ -9,6 +9,10 @@
         "settings": {
             "default_controller": "settings",
             "protected": 0
+        },
+        "notifications": {
+            "default_controller": "",
+            "protected": false
         }
     }
 }

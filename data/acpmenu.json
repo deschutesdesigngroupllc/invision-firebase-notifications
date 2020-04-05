@@ -12,5 +12,13 @@
             "do": "",
             "restriction": "logs_manage"
         }
+    },
+    "notifications": {
+        "notification": {
+            "tab": "firebase",
+            "controller": "notification",
+            "do": "",
+            "restriction": "notification_manage"
+        }
     }
 }
