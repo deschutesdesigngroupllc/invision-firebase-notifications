@@ -44,7 +44,14 @@ class _notification extends \IPS\firebase\Dispatcher\Controller
 	{
 		// Get remote config
 		$template = \IPS\firebase\Manager\Firebase::i()->factory()->createRemoteConfig()->get();
-		$topics =  json_decode( json_decode( json_encode( $template->parameters()['topics']->defaultValue() ), TRUE )['value'], TRUE );
+
+		// If we have topics
+		$topics = array( 0 => 'Please add a topic to your Firebase Remote Config' );
+		if ( $topic = $template->parameters()['topics'] )
+		{
+			// Get our topics
+			$topics =  json_decode( json_decode( json_encode( $topic->defaultValue() ), TRUE )['value'], TRUE );
+		}
 
 		// Create our settings form
 		$form = new \IPS\Helpers\Form;
