@@ -143,5 +143,8 @@ $lang = array(
 
 	// Errors
 	'firebase_error' => 'Error',
-	'firebase_factory_error' => 'Your Firebase account has not been set up properly. Please make sure a valid Google Service Account has been uploaded on the Settings page.'
+	'firebase_factory_error' => 'Your Firebase account has not been set up properly. Please make sure a valid Google Service Account has been uploaded on the Settings page.',
+
+	// File Storage
+	'filestorage__firebase_GoogleServiceAccount' => 'Google Service Account',
 );

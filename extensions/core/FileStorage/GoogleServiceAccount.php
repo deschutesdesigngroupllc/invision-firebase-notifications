@@ -30,8 +30,8 @@ class _GoogleServiceAccount
 	 */
 	public function count()
 	{
-		// Count the number of files
-		return \IPS\Db::i()->select( 'COUNT(*)', '...', '...' )->first();
+		// We only have one credential file at a time
+		return 1;
 	}
 	
 	/**
@@ -45,7 +45,8 @@ class _GoogleServiceAccount
 	 */
 	public function move( $offset, $storageConfiguration, $oldConfiguration=NULL )
 	{
-		\IPS\File::get( $oldConfiguration ?: 'firebase_GoogleServiceAccount', '...' )->move( $storageConfiguration );
+		// Move the file
+		\IPS\File::get( $oldConfiguration ?: 'firebase_GoogleServiceAccount', \IPS\Settings::i()->firebase_google_service_account )->move( $storageConfiguration );
 	}
 
 	/**
@@ -56,6 +57,8 @@ class _GoogleServiceAccount
 	 */
 	public function isValidFile( $file )
 	{
+		// It is valid
+		return TRUE;
 	}
 
 	/**
@@ -65,5 +68,8 @@ class _GoogleServiceAccount
 	 */
 	public function delete()
 	{
+		// Delete the file
+		$file = \IPS\File::get( 'firebase_GoogleServiceAccount', \IPS\Settings::i()->firebase_google_service_account );
+		$file->delete();
 	}
 }

@@ -40,7 +40,7 @@ class _Firebase extends \IPS\Patterns\Singleton
 			try
 			{
 				// Setup for firebase factory
-				$this->factory = ( new Factory() )->withServiceAccount( \IPS\ROOT_PATH . $config->url->data['path'] );
+				$this->factory = ( new Factory() )->withServiceAccount( $config->configuration['dir'] . DIRECTORY_SEPARATOR . $config->container . DIRECTORY_SEPARATOR . $config->filename );
 			}
 
 			// Unable to set up factory
@@ -54,8 +54,15 @@ class _Firebase extends \IPS\Patterns\Singleton
 	 *
 	 * @return bool|Factory
 	 */
-	public function factory()
+	public function factory( $serviceAccount = NULL )
 	{
+		// If we want to use a custom service account
+		if ( $serviceAccount )
+		{
+			// Reset the factory
+			$this->factory = ( new Factory() )->withServiceAccount( $serviceAccount );
+		}
+
 		// If we have a factory
 		if ( $this->factory )
 		{
