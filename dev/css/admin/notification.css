@@ -1,0 +1,9 @@
+.ipsField_stackAdd {
+    margin-left: 32px;
+}
+html[dir="ltr"] .ipsField_stackItem_keyValue {
+    margin-left: 0px;
+}
+html[dir="rtl"] .ipsField_stackItem_keyValue {
+    margin-right: 0px;
+}

@@ -131,6 +131,7 @@ class _notification extends \IPS\firebase\Dispatcher\Controller
 
 		// Display
 		\IPS\Output::i()->title = \IPS\Member::loggedIn()->language()->addToStack( 'firebase_send_notification' );
+		\IPS\Output::i()->cssFiles = array_merge( \IPS\Output::i()->cssFiles, \IPS\Theme::i()->css( 'notification.css', 'firebase', 'admin' ) );
 		\IPS\Output::i()->output = \IPS\Theme::i()->getTemplate( 'notifications', 'firebase', 'admin' )->notification( $form, $response );
 	}
 }

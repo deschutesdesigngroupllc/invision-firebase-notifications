@@ -85,7 +85,7 @@ class _Firebase extends \IPS\Notification
 	 * @param         $body
 	 * @param  array  $data
 	 *
-	 * @return static
+	 * @return _Firebase
 	 */
 	public static function create( $title, $body, $data = array() )
 	{
@@ -106,7 +106,7 @@ class _Firebase extends \IPS\Notification
 	 *
 	 * @param  \IPS\Notification  $notification
 	 *
-	 * @return array|bool|\IPS\Notification|static
+	 * @return _Firebase
 	 */
 	public static function createFromNotification( \IPS\Notification $notification )
 	{
