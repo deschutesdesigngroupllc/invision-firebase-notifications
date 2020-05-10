@@ -31,6 +31,9 @@
     {{endif}}
 {{endif}}
 {$form|raw}]]></template>
+ <template template_group="notifications" template_name="status" template_data="$status = 1" template_location="admin" template_app="firebase"><![CDATA[<div class="ipsBadge {{if $status == 1}}ipsBadge_positive{{else}}ipsBadge_negative{{endif}}">
+    {{if $status == 1}}Success{{else}}Error{{endif}}
+</div>]]></template>
  <template template_group="register" template_name="authorization" template_data="$form" template_location="front" template_app="firebase"><![CDATA[<div class="ipsSpacer_both">
     <h1 class='ipsType_veryLarge ipsType_center'>{lang='firebase_authorization'}</h1>
     <p class='ipsType_large ipsType_center ipsType_light'>{lang="firebase_authorization_desc"}</p>
@@ -86,4 +89,13 @@
     </div>
 </div>
 ]]></template>
+ <css css_location="admin" css_app="firebase" css_attributes="" css_path="." css_name="notification.css">.ipsField_stackAdd {
+    margin-left: 32px;
+}
+html[dir=&quot;ltr&quot;] .ipsField_stackItem_keyValue {
+    margin-left: 0px;
+}
+html[dir=&quot;rtl&quot;] .ipsField_stackItem_keyValue {
+    margin-right: 0px;
+}</css>
 </theme>

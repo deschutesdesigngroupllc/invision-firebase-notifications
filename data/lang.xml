@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <language>
- <app key="firebase" version="10007">
+ <app key="firebase" version="10008">
   <word key="__app_firebase" js="0">Firebase Notifications</word>
   <word key="__app_firebase_push" js="0">Push Notifications</word>
   <word key="module__firebase_settings" js="0">Settings</word>
@@ -115,8 +115,10 @@
   <word key="log_notification" js="0">Notification</word>
   <word key="log_response" js="0">Response</word>
   <word key="log_recipient" js="0">Recipient</word>
+  <word key="log_status" js="0">Status</word>
   <word key="firebase_log_prune_settings" js="0">Prune Settings</word>
   <word key="firebase_error" js="0">Error</word>
   <word key="firebase_factory_error" js="0">Your Firebase account has not been set up properly. Please make sure a valid Google Service Account has been uploaded on the Settings page.</word>
+  <word key="filestorage__firebase_GoogleServiceAccount" js="0">Google Service Account</word>
  </app>
 </language>
