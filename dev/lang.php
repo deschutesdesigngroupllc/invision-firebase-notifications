@@ -139,6 +139,7 @@ $lang = array(
 	'log_notification' => 'Notification',
 	'log_response' => 'Response',
 	'log_recipient' => 'Recipient',
+	'log_status' => 'Status',
 	'firebase_log_prune_settings' => 'Prune Settings',
 
 	// Errors

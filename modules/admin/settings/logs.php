@@ -38,7 +38,7 @@ class _logs extends \IPS\firebase\Dispatcher\Controller
 		// Create the table
 		$table = new \IPS\Helpers\Table\Db( \IPS\firebase\Manager\Log::$databaseTable, \IPS\Http\Url::internal( 'app=firebase&module=settings&controller=logs' ) );
 		$table->langPrefix = 'log_';
-		$table->include = array( 'date', 'notification', 'recipient', 'response' );
+		$table->include = array( 'date', 'status', 'notification', 'recipient', 'response' );
 		$table->sortBy = $table->sortBy ?: 'date';
 		$table->sortDirection = $table->sortDirection ?: 'desc';
 		$table->quickSearch = array( array( 'recipient' ), 'recipient' );
@@ -46,6 +46,11 @@ class _logs extends \IPS\firebase\Dispatcher\Controller
 
 		// Table parsers
 		$table->parsers = array(
+			'status' => function( $val )
+			{
+				// Return the status
+				return \IPS\Theme::i()->getTemplate( 'notifications', 'firebase', 'admin' )->status( $val );
+			},
 			'notification' => function( $val )
 			{
 				// Return the date

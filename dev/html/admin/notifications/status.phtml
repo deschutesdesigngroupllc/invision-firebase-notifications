@@ -1,0 +1,4 @@
+<ips:template parameters="$status = 1"/>
+<div class="ipsBadge {{if $status == 1}}ipsBadge_positive{{else}}ipsBadge_negative{{endif}}">
+    {{if $status == 1}}Success{{else}}Error{{endif}}
+</div>

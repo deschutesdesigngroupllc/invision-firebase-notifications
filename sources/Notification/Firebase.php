@@ -247,14 +247,14 @@ class _Firebase extends \IPS\Notification
 							if ( $response->isFailure() )
 							{
 								// Log the error
-								\IPS\Log::log( sprintf( 'Multicast Error: %s', $response->error() ), 'firebase' );
+								\IPS\firebase\Manager\Log::log( $message, $response->target()->value(), $response->error()->getMessage(), \IPS\firebase\Manager\Log::FIREBASE_RESPONSE_ERROR );
 							}
 
 							// Message was a success
 							else {
 
 								// Log our notification
-								\IPS\firebase\Manager\Log::log( $message, $response->target()->value(), $response->result() );
+								\IPS\firebase\Manager\Log::log( $message, $response->target()->value(), $response->result(), \IPS\firebase\Manager\Log::FIREBASE_RESPONSE_SUCCESS );
 							}
 						}
 
@@ -276,7 +276,7 @@ class _Firebase extends \IPS\Notification
 					$response = $messaging->send( $message );
 
 					// Log our notification
-					\IPS\firebase\Manager\Log::log( $message, $this->topic, $response );
+					\IPS\firebase\Manager\Log::log( $message, $this->topic, $response, \IPS\firebase\Manager\Log::FIREBASE_RESPONSE_SUCCESS );
 
 					// Break the switch
 					break;
@@ -290,28 +290,32 @@ class _Firebase extends \IPS\Notification
 		catch ( AuthenticationError $exception )
 		{
 			// Log the error
-			\IPS\Log::log( sprintf( 'Authentication Error: %s', $exception->getMessage() ), 'firebase' );
+			\IPS\Log::log( $exception, 'firebase' );
+			\IPS\firebase\Manager\Log::log( $message, NULL, $exception->getMessage(), \IPS\firebase\Manager\Log::FIREBASE_RESPONSE_ERROR );
 		}
 
 		// Invalid arguments
 		catch ( InvalidArgumentException $exception )
 		{
 			// Log the error
-			\IPS\Log::log( sprintf( 'Invalid Argument: %s', $exception->getMessage() ), 'firebase' );
+			\IPS\Log::log( $exception, 'firebase' );
+			\IPS\firebase\Manager\Log::log( $message, NULL, $exception->getMessage(), \IPS\firebase\Manager\Log::FIREBASE_RESPONSE_ERROR );
 		}
 
 		// Bad message
 		catch ( MessagingException $exception )
 		{
 			// Log the error
-			\IPS\Log::log( sprintf( 'Messaging Error: %s | Code: %s', $exception->getMessage(), $exception->getCode() ), 'firebase' );
+			\IPS\Log::log( $exception, 'firebase' );
+			\IPS\firebase\Manager\Log::log( $message, NULL, $exception->getMessage(), \IPS\firebase\Manager\Log::FIREBASE_RESPONSE_ERROR );
 		}
 
 		// General error
 		catch ( FirebaseException $exception )
 		{
 			// Log the error
-			\IPS\Log::log( sprintf( 'Firebase Error: %s', $exception->getMessage() ), 'firebase' );
+			\IPS\Log::log( $exception, 'firebase' );
+			\IPS\firebase\Manager\Log::log( $message, NULL, $exception->getMessage(), \IPS\firebase\Manager\Log::FIREBASE_RESPONSE_ERROR );
 		}
 
 		// Catch any other errors
@@ -319,6 +323,7 @@ class _Firebase extends \IPS\Notification
 		{
 			// Log the error
 			\IPS\Log::log( $exception, 'firebase' );
+			\IPS\firebase\Manager\Log::log( $message, NULL, $exception->getMessage(), \IPS\firebase\Manager\Log::FIREBASE_RESPONSE_ERROR );
 		}
 
 		// Return failed send
@@ -568,14 +573,14 @@ class _Firebase extends \IPS\Notification
 		catch ( \RuntimeException $exception )
 		{
 			// Log the error
-			\IPS\Log::log( sprintf( 'Notification Error: %s', $exception ), 'firebase' );
+			\IPS\Log::log( $exception, 'firebase' );
 		}
 
 		// Catch any other errors
 		catch ( \OutOfRangeException $exception )
 		{
 			// Log the error
-			\IPS\Log::log( sprintf( 'Database Error: %s', $exception ), 'firebase' );
+			\IPS\Log::log( $exception, 'firebase' );
 		}
 
 		// Return the data

@@ -97,13 +97,19 @@ class _Log extends \IPS\Node\Model implements \IPS\Node\Permissions
 	);
 
 	/**
+	 * Whether a notification was successfully sent or not
+	 */
+	const FIREBASE_RESPONSE_ERROR = 0;
+	const FIREBASE_RESPONSE_SUCCESS = 1;
+
+	/**
 	 * Log a notification
 	 *
 	 * @param  CloudMessage  $message
 	 *
 	 * @return |null
 	 */
-	public static function log( CloudMessage $cloudMessage, $recipient = NULL,  $response = array() )
+	public static function log( CloudMessage $cloudMessage, $recipient = NULL, $response = array(), $status = self::FIREBASE_RESPONSE_SUCCESS )
 	{
 		// Anything to log?
 		if( !$cloudMessage )
@@ -122,6 +128,7 @@ class _Log extends \IPS\Node\Model implements \IPS\Node\Permissions
 		$log->message = json_encode( $cloudMessage );
 		$log->recipient = $recipient;
 		$log->response = json_encode( $response );
+		$log->status = $status;
 		$log->save();
 	}
 
