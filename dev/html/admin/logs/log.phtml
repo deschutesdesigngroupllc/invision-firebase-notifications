@@ -1,13 +1,12 @@
 <ips:template parameters="$log" />
-<div class="ipsSpacer_bottom">
-    <div class='ipsSpacer_top ipsSpacer_half'>
-        <div class="ipsTruncate ipsTruncate_line">
-            <h2 class="ipsType_reset ipsSpacer_half ipsSpacer_bottom">{expression="json_decode($log->notification,TRUE)['title']"}</h2>
-            <p class="ipsType_light">{expression="json_decode($log->notification,TRUE)['body']"}</p>
-            <p class="ipsText_light">{datetime="$log->date"}</p>
-        </div>
+<div class="ipsBox ipsPadding ipsSpacer_bottom">
+    <h2 class="ipsType_reset ipsSpacer_bottom">{expression="json_decode($log->notification,TRUE)['title']"}</h2>
+    <div class="ipsTruncate ipsTruncate_line">
+        <p class="ipsType_light ipsType_reset">{expression="json_decode($log->notification,TRUE)['body']"}</p>
+        <p class="ipsText_light ipsType_reset">{datetime="$log->date"}</p>
     </div>
 </div>
+
 <div data-controller="firebase.admin.logs.settings">
     <div class="ipsSpacer_bottom">
         <h3 class="ipsType_minorHeading">{lang="log_message"}</h3>

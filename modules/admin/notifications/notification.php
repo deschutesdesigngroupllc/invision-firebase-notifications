@@ -15,6 +15,11 @@ if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 class _notification extends \IPS\firebase\Dispatcher\Controller
 {
 	/**
+	 * @brief	Has been CSRF-protected
+	 */
+	public static $csrfProtected = TRUE;
+
+	/**
 	 * Targets to send a push notification to
 	 */
 	const FIREBASE_TARGET_DEVICES_ALL = 0;
@@ -42,15 +47,21 @@ class _notification extends \IPS\firebase\Dispatcher\Controller
 	 */
 	protected function manage()
 	{
-		// Get remote config
-		$template = \IPS\firebase\Manager\Firebase::i()->factory()->createRemoteConfig()->get();
-
-		// If we have topics
+		// Set topics array
 		$topics = array( 0 => 'Please add a topic to your Firebase Remote Config' );
-		if ( $topic = $template->parameters()['topics'] )
-		{
-			// Get our topics
-			$topics =  json_decode( json_decode( json_encode( $topic->defaultValue() ), TRUE )['value'], TRUE );
+
+		// If our config is setup
+		if (\IPS\firebase\Manager\Firebase::i()->factory()) {
+
+			// Get remote config
+			$template = \IPS\firebase\Manager\Firebase::i()->factory()->createRemoteConfig()->get();
+
+			// If we have topics
+			if ( $topic = $template->parameters()['topics'] ) {
+
+				// Get our topics
+				$topics =  json_decode( json_decode( json_encode( $topic->defaultValue() ), TRUE )['value'], TRUE );
+			}
 		}
 
 		// Create our settings form
@@ -76,20 +87,20 @@ class _notification extends \IPS\firebase\Dispatcher\Controller
 		$form->addButton( 'firebase_send_notification', 'submit', null, 'ipsButton ipsButton_primary', array( 'name' => 'firebase_send_notification', 'value' => 1 ) );
 
 		// If the form has been submitted
-		if ( $values = $form->values() )
-		{
+		if ( $values = $form->values() ) {
+
 			// Format the data
 			$data = array();
 
 			// If we have data
-			if ( \count( $values['notification_data'] ) )
-			{
+			if ( \count( $values['notification_data'] ) ) {
+
 				// Loop through each element
-				foreach ( $values['notification_data'] as $element )
-				{
+				foreach ( $values['notification_data'] as $element ) {
+
 					// If we have values
-					if ( !empty( $element['key'] ) AND !empty( $element['value'] ) )
-					{
+					if ( !empty( $element['key'] ) AND !empty( $element['value'] ) ) {
+
 						// Set the return array
 						$data[$element['key']] = $element['value'];
 					}
@@ -98,8 +109,8 @@ class _notification extends \IPS\firebase\Dispatcher\Controller
 
 			// Switch between the targets
 			$messageType = NULL;
-			switch ( $values['notification_target'] )
-			{
+			switch ( $values['notification_target'] ) {
+
 				// All devices
 				case self::FIREBASE_TARGET_DEVICES_ALL:
 

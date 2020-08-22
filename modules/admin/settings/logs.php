@@ -15,6 +15,11 @@ if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 class _logs extends \IPS\firebase\Dispatcher\Controller
 {
 	/**
+	 * @brief	Has been CSRF-protected
+	 */
+	public static $csrfProtected = TRUE;
+
+	/**
 	 * Execute
 	 *
 	 * @return	void
@@ -112,15 +117,15 @@ class _logs extends \IPS\firebase\Dispatcher\Controller
 	protected function view()
 	{
 		// Try and load the log
-		try
-		{
+		try {
+
 			// Load the log
 			$log = \IPS\firebase\Manager\Log::load( \IPS\Request::i()->id );
 		}
 
 		// Unable to load the log
-		catch ( \OutOfRangeException $e )
-		{
+		catch ( \OutOfRangeException $e ) {
+
 			// Return an error
 			\IPS\Output::i()->error( 'node_error', '2C324/1', 404, '' );
 		}

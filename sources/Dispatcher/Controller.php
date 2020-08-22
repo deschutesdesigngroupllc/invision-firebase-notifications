@@ -24,8 +24,8 @@ class _Controller extends \IPS\Dispatcher\Controller
 		parent::execute();
 
 		// If factory hasn't been set up
-		if ( !\IPS\firebase\Manager\Firebase::i()->factory() )
-		{
+		if ( !\IPS\firebase\Manager\Firebase::i()->factory() ) {
+
 			// Show page
 			\IPS\Output::i()->title = \IPS\Member::loggedIn()->language()->addToStack( 'firebase_error' );
 			\IPS\Output::i()->output = \IPS\Theme::i()->getTemplate( 'settings', 'firebase', 'admin' )->error();

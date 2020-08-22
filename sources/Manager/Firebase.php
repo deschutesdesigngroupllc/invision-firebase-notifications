@@ -34,11 +34,11 @@ class _Firebase extends \IPS\Patterns\Singleton
 		$config = $config_url && isset( $config_url ) ? \IPS\File::get( 'firebase_GoogleServiceAccount', $config_url ) : NULL;
 
 		// If we have a config
-		if ( $config )
-		{
+		if ( $config )  {
+
 			// Try and create the factory
-			try
-			{
+			try {
+
 				// Setup for firebase factory
 				$this->factory = ( new Factory() )->withServiceAccount( $config->configuration['dir'] . DIRECTORY_SEPARATOR . $config->container . DIRECTORY_SEPARATOR . $config->filename );
 			}
@@ -57,15 +57,15 @@ class _Firebase extends \IPS\Patterns\Singleton
 	public function factory( $serviceAccount = NULL )
 	{
 		// If we want to use a custom service account
-		if ( $serviceAccount )
-		{
+		if ( $serviceAccount ) {
+
 			// Reset the factory
 			$this->factory = ( new Factory() )->withServiceAccount( $serviceAccount );
 		}
 
 		// If we have a factory
-		if ( $this->factory )
-		{
+		if ( $this->factory ) {
+
 			// Return the factory
 			return $this->factory;
 		}

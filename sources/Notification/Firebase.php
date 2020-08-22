@@ -129,16 +129,16 @@ class _Firebase extends \IPS\Notification
 		\IPS\Member::loggedIn()->language()->parseOutputForDisplay( $firebase->body );
 
 		// If we have a URL
-		if ( $url )
-		{
+		if ( $url ) {
+
 			// Compose our data load
 			$firebase->data = array( 'url' => $url->__toString() );
 		}
 
 		// If we have recipients
 		$recipients = iterator_to_array( $notification->recipients );
-		if ( \count( $recipients ) > 0 )
-		{
+		if ( \count( $recipients ) > 0 ) {
+
 			// Get member ids from recipients list
 			$member_ids = array_map( function ( $member ) {
 				return $member->member_id;
@@ -153,8 +153,8 @@ class _Firebase extends \IPS\Notification
 			$preferences = iterator_to_array( \IPS\Db::i()->select( '*', 'firebase_notification_preferences', $where )->setKeyField( 'member_id' )->setValueField( 'preference' ) );
 
 			// If we have members who want to receive firebase notifications
-			if ( \count( $preferences > 0 ) )
-			{
+			if ( \count( $preferences > 0 ) ) {
+
 				// Find the tokens of the user we want to send a notification to
 				$firebase->tokens = iterator_to_array( \IPS\Db::i()->select( '*', 'firebase_users', array( array( \IPS\Db::i()->in( 'member_id', array_keys( $preferences ) ) ), array( 'registration_token IS NOT NULL' ) ) )->setKeyField( 'member_id' )->setValueField( 'registration_token' ) );
 			}
@@ -176,8 +176,8 @@ class _Firebase extends \IPS\Notification
 	public function withTarget( $type, $value )
 	{
 		// Switch between the types
-		switch ( $type )
-		{
+		switch ( $type ) {
+
 			// Single token
 			case self::FIREBASE_MESSAGE_TYPE_TOKEN:
 
@@ -223,29 +223,29 @@ class _Firebase extends \IPS\Notification
 	protected function _sendFirebaseNotifications( CloudMessage $message )
 	{
 		// Try and send the message
-		try
-		{
+		try {
+
 			// Create messaging factory
 			$messaging = \IPS\firebase\Manager\Firebase::i()->factory()->createMessaging();
 
 			// Switch between our message types
-			switch ( $this->type )
-			{
+			switch ( $this->type ) {
+
 				// Send to a token
 				case self::FIREBASE_MESSAGE_TYPE_TOKEN:
 
 					// Make sure we even have tokens to send to
-					if ( \count( $this->tokens ) > 0 )
-					{
+					if ( \count( $this->tokens ) > 0 ) {
+
 						// Send a multicast message
 						$report = $messaging->sendMulticast( $message, $this->tokens );
 
 						// Walk through our responses
-						foreach ( $report->getItems() as $response )
-						{
+						foreach ( $report->getItems() as $response ) {
+
 							// If the response is a failure
-							if ( $response->isFailure() )
-							{
+							if ( $response->isFailure() ) {
+
 								// Log the error
 								\IPS\firebase\Manager\Log::log( $message, $response->target()->value(), $response->error()->getMessage(), \IPS\firebase\Manager\Log::FIREBASE_RESPONSE_ERROR );
 							}
@@ -259,8 +259,8 @@ class _Firebase extends \IPS\Notification
 						}
 
 						// If we have failures
-						if ( $report->hasFailures() )
-						{
+						if ( $report->hasFailures() ) {
+
 							// Set the response
 							$response = new MessagingError();
 						}
@@ -287,40 +287,40 @@ class _Firebase extends \IPS\Notification
 		}
 
 		// Catch some exceptions
-		catch ( AuthenticationError $exception )
-		{
+		catch ( AuthenticationError $exception ) {
+
 			// Log the error
 			\IPS\Log::log( $exception, 'firebase' );
 			\IPS\firebase\Manager\Log::log( $message, NULL, $exception->getMessage(), \IPS\firebase\Manager\Log::FIREBASE_RESPONSE_ERROR );
 		}
 
 		// Invalid arguments
-		catch ( InvalidArgumentException $exception )
-		{
+		catch ( InvalidArgumentException $exception ) {
+
 			// Log the error
 			\IPS\Log::log( $exception, 'firebase' );
 			\IPS\firebase\Manager\Log::log( $message, NULL, $exception->getMessage(), \IPS\firebase\Manager\Log::FIREBASE_RESPONSE_ERROR );
 		}
 
 		// Bad message
-		catch ( MessagingException $exception )
-		{
+		catch ( MessagingException $exception ) {
+
 			// Log the error
 			\IPS\Log::log( $exception, 'firebase' );
 			\IPS\firebase\Manager\Log::log( $message, NULL, $exception->getMessage(), \IPS\firebase\Manager\Log::FIREBASE_RESPONSE_ERROR );
 		}
 
 		// General error
-		catch ( FirebaseException $exception )
-		{
+		catch ( FirebaseException $exception ) {
+
 			// Log the error
 			\IPS\Log::log( $exception, 'firebase' );
 			\IPS\firebase\Manager\Log::log( $message, NULL, $exception->getMessage(), \IPS\firebase\Manager\Log::FIREBASE_RESPONSE_ERROR );
 		}
 
 		// Catch any other errors
-		catch ( \Exception $exception )
-		{
+		catch ( \Exception $exception ) {
+
 			// Log the error
 			\IPS\Log::log( $exception, 'firebase' );
 			\IPS\firebase\Manager\Log::log( $message, NULL, $exception->getMessage(), \IPS\firebase\Manager\Log::FIREBASE_RESPONSE_ERROR );
@@ -348,15 +348,15 @@ class _Firebase extends \IPS\Notification
 		$message = CloudMessage::new()->withNotification( $notification );
 
 		// If this is a topic notification
-		if ( $this->type == self::FIREBASE_MESSAGE_TYPE_TOPIC )
-		{
+		if ( $this->type == self::FIREBASE_MESSAGE_TYPE_TOPIC ) {
+
 			// Add the target
 			$message = $message->withChangedTarget('topic', $this->topic );
 		}
 
 		// Do we have data to add to the notification
-		if ( $data and !empty( $data ) )
-		{
+		if ( $data and !empty( $data ) ) {
+
 			// Add the data to the message
 			$message = $message->withData( $data );
 		}
@@ -365,22 +365,22 @@ class _Firebase extends \IPS\Notification
 		$options = \IPS\Settings::i()->firebase_options_analytics_label != NULL ? array( 'analytics_label' => \IPS\Settings::i()->firebase_options_analytics_label ) : NULL;
 
 		// If we want to attach an apple configuration
-		if ( \IPS\Settings::i()->firebase_device_apple )
-		{
+		if ( \IPS\Settings::i()->firebase_device_apple ) {
+
 			// Add the apple configuration
 			$message= $message->withApnsConfig( $this->_addAppleConfiguration( $notification, $data, $options ) );
 		}
 
 		// If we want to attach an android configuration
-		if ( \IPS\Settings::i()->firebase_device_android )
-		{
+		if ( \IPS\Settings::i()->firebase_device_android ) {
+
 			// Add the android configuration
 			$message= $message->withAndroidConfig( $this->_addAndroidConfiguration( $notification, $data, $options ) );
 		}
 
 		// If we have FCM options
-		if ( $options )
-		{
+		if ( $options ) {
+
 			// Add the FCM options
 			$message= $message->withFcmOptions( $options );
 		}
@@ -415,29 +415,29 @@ class _Firebase extends \IPS\Notification
 		);
 
 		// Attach headers
-		if ( \IPS\Settings::i()->firebase_device_apple_collapse != NULL )
-		{
+		if ( \IPS\Settings::i()->firebase_device_apple_collapse != NULL ) {
+
 			// Add header
 			$config['headers']['apns-collapse-id'] = \IPS\Settings::i()->firebase_device_apple_collapse;
 		}
 
 		// Attach headers
-		if ( \IPS\Settings::i()->firebase_device_apple_topic != NULL )
-		{
+		if ( \IPS\Settings::i()->firebase_device_apple_topic != NULL ) {
+
 			// Add header
 			$config['headers']['apns-topic'] = \IPS\Settings::i()->firebase_device_apple_topic;
 		}
 
 		// Attach headers
-		if ( \IPS\Settings::i()->firebase_device_apple_expiration != 0 )
-		{
+		if ( \IPS\Settings::i()->firebase_device_apple_expiration != 0 ) {
+
 			// Add header
 			$config['headers']['apns-expiration'] = strtotime( '+'. \IPS\Settings::i()->firebase_device_apple_expiration . ' days', time() );
 		}
 
 		// If we have FCM options
-		if ( $options )
-		{
+		if ( $options ) {
+
 			// Add options
 			$config['fcm_options'] = $options;
 		}
@@ -469,50 +469,50 @@ class _Firebase extends \IPS\Notification
 		);
 
 		// If we have data
-		if ( $data AND !empty( $data ) )
-		{
+		if ( $data AND !empty( $data ) ) {
+
 			// Add data
 			$config['data'] = $data;
 		}
 
 		// Attach options
-		if ( \IPS\Settings::i()->firebase_device_android_restricted_package_name != NULL )
-		{
+		if ( \IPS\Settings::i()->firebase_device_android_restricted_package_name != NULL ) {
+
 			// Add option
 			$config['restricted_package_name'] = \IPS\Settings::i()->firebase_device_android_restricted_package_name;
 		}
 
 		// Attach options
-		if ( \IPS\Settings::i()->firebase_device_android_collapse_key != NULL )
-		{
+		if ( \IPS\Settings::i()->firebase_device_android_collapse_key != NULL ) {
+
 			// Add option
 			$config['collapse_key'] = \IPS\Settings::i()->firebase_device_android_collapse_key;
 		}
 
 		// Attach options
-		if ( \IPS\Settings::i()->firebase_device_android_clickaction != NULL )
-		{
+		if ( \IPS\Settings::i()->firebase_device_android_clickaction != NULL ) {
+
 			// Add option
 			$config['notification']['click_action'] = \IPS\Settings::i()->firebase_device_android_clickaction;
 		}
 
 		// Attach options
-		if ( \IPS\Settings::i()->firebase_device_android_icon != NULL )
-		{
+		if ( \IPS\Settings::i()->firebase_device_android_icon != NULL ) {
+
 			// Add option
 			$config['notification']['icon'] = \IPS\Settings::i()->firebase_device_android_icon;
 		}
 
 		// Attach options
-		if ( \IPS\Settings::i()->firebase_device_android_tag != NULL )
-		{
+		if ( \IPS\Settings::i()->firebase_device_android_tag != NULL ) {
+
 			// Add option
 			$config['notification']['tag'] = \IPS\Settings::i()->firebase_device_android_tag;
 		}
 
 		// If we have FCM options
-		if ( $options )
-		{
+		if ( $options ) {
+
 			// Add options
 			$config['fcm_options'] = $options;
 		}
@@ -537,8 +537,8 @@ class _Firebase extends \IPS\Notification
 		$data = array();
 
 		// Try and get the notification data
-		try
-        {
+		try {
+
 	        // Make our make shift notification
 	        $inline = new \IPS\Notification\Inline;
 	        $inline->member = \IPS\Member::loggedIn();
@@ -546,18 +546,18 @@ class _Firebase extends \IPS\Notification
 	        $inline->notification_key = $notification->key;
 
 	        // If we have a notification item
-	        if ( $notification->item )
-	        {
+	        if ( $notification->item ) {
+
 		        // Add the notification item
 		        $inline->item = $notification->item;
 	        }
 
 	        // Get our email params
-	        foreach( $notification->emailParams AS $param )
-	        {
+	        foreach( $notification->emailParams AS $param ) {
+
 		        // If they are a content item
-		        if ( $param instanceof \IPS\Content )
-		        {
+		        if ( $param instanceof \IPS\Content ) {
+
 			        // Get their sub class item
 			        $subIdColumn = $param::$databaseColumnId;
 			        $inline->item_sub_class = \get_class( $param );
@@ -570,15 +570,15 @@ class _Firebase extends \IPS\Notification
 		}
 
 		// Notification errors
-		catch ( \RuntimeException $exception )
-		{
+		catch ( \RuntimeException $exception ) {
+
 			// Log the error
 			\IPS\Log::log( $exception, 'firebase' );
 		}
 
 		// Catch any other errors
-		catch ( \OutOfRangeException $exception )
-		{
+		catch ( \OutOfRangeException $exception ) {
+
 			// Log the error
 			\IPS\Log::log( $exception, 'firebase' );
 		}

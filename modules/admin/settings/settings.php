@@ -2,10 +2,9 @@
 
 namespace IPS\firebase\modules\admin\settings;
 
-/* To prevent PHP errors (extending class does not exist) revealing path */
-
 use Kreait\Firebase\Factory;
 
+/* To prevent PHP errors (extending class does not exist) revealing path */
 if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
 {
 	header( ( isset( $_SERVER['SERVER_PROTOCOL'] ) ? $_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.0' ) . ' 403 Forbidden' );
@@ -17,6 +16,11 @@ if ( !\defined( '\IPS\SUITE_UNIQUE_KEY' ) )
  */
 class _settings extends \IPS\Dispatcher\Controller
 {
+	/**
+	 * @brief	Has been CSRF-protected
+	 */
+	public static $csrfProtected = TRUE;
+
 	/**
 	 * Execute
 	 *
@@ -46,14 +50,9 @@ class _settings extends \IPS\Dispatcher\Controller
 		$form->addMessage( 'firebase_google_service_account_message' );
 		$config_url = \IPS\Settings::i()->firebase_google_service_account;
 		$config = $config_url && isset( $config_url ) ? \IPS\File::get( 'firebase_GoogleServiceAccount', $config_url ) : NULL;
-		$form->add( new \IPS\Helpers\Form\Upload( 'firebase_google_service_account', $config, TRUE, array( 'multiple' => FALSE, 'storageExtension' => 'firebase_GoogleServiceAccount', 'storageExtension' => 'firebase', 'allowedFileTypes' => array( 'json' ), 'maxFileSize' => 5, 'checkImage' => FALSE, 'obscure' => FALSE ), function ($file) {
+		$form->add( new \IPS\Helpers\Form\Upload( 'firebase_google_service_account', $config, TRUE, array( 'multiple' => FALSE, 'storageExtension' => 'firebase_GoogleServiceAccount', 'allowedFileTypes' => array( 'json' ), 'maxFileSize' => 5, 'checkImage' => FALSE, 'obscure' => FALSE ), function ($file) {
 
-			// Validate uploaded JSON
-			if ( !\IPS\firebase\Manager\Firebase::i()->factory() instanceof Factory )
-			{
-				// Throw error
-				throw new \DomainException('firebase_google_service_account_message_error');
-			}
+			//TODO: Finish GSA Validation
 		} ) );
 
 		// Database settings
@@ -96,8 +95,8 @@ class _settings extends \IPS\Dispatcher\Controller
 		$form->add( new \IPS\Helpers\Form\Text( 'firebase_options_analytics_label', \IPS\Settings::i()->firebase_options_analytics_label, FALSE ) );
 
 		// If the form has been submitted
-		if ( $values = $form->values() )
-		{
+		if ( $values = $form->values() ) {
+
 			// Claim attachments
 			\IPS\File::claimAttachments( 'firebase_registration_instructions', 1 );
 

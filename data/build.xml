@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<build>
+ <module key="front/settings"><![CDATA[{"default_controller":"","protected":0}]]></module>
+ <module key="admin/settings"><![CDATA[{"default_controller":"settings","protected":0}]]></module>
+ <module key="admin/notifications"><![CDATA[{"default_controller":"","protected":false}]]></module>
+ <task frequency="P0Y0M0DT0H5M0S">updateRegistrationTokens</task>
+ <task frequency="P0Y0M1DT0H0M0S">pruneLogs</task>
+ <setting key="firebase_database_column_key"><![CDATA[{"key":"firebase_database_column_key","default":""}]]></setting>
+ <setting key="firebase_database_key"><![CDATA[{"key":"firebase_database_key","default":""}]]></setting>
+ <setting key="firebase_device_android"><![CDATA[{"key":"firebase_device_android","default":"0"}]]></setting>
+ <setting key="firebase_device_android_clickaction"><![CDATA[{"key":"firebase_device_android_clickaction","default":""}]]></setting>
+ <setting key="firebase_device_android_collapse_key"><![CDATA[{"key":"firebase_device_android_collapse_key","default":""}]]></setting>
+ <setting key="firebase_device_android_color"><![CDATA[{"key":"firebase_device_android_color","default":"#000000"}]]></setting>
+ <setting key="firebase_device_android_icon"><![CDATA[{"key":"firebase_device_android_icon","default":""}]]></setting>
+ <setting key="firebase_device_android_priority"><![CDATA[{"key":"firebase_device_android_priority","default":"normal"}]]></setting>
+ <setting key="firebase_device_android_restricted_package_name"><![CDATA[{"key":"firebase_device_android_restricted_package_name","default":""}]]></setting>
+ <setting key="firebase_device_android_tag"><![CDATA[{"key":"firebase_device_android_tag","default":""}]]></setting>
+ <setting key="firebase_device_android_ttl"><![CDATA[{"key":"firebase_device_android_ttl","default":"86400"}]]></setting>
+ <setting key="firebase_device_apple"><![CDATA[{"key":"firebase_device_apple","default":"0"}]]></setting>
+ <setting key="firebase_device_apple_collapse"><![CDATA[{"key":"firebase_device_apple_collapse","default":""}]]></setting>
+ <setting key="firebase_device_apple_expiration"><![CDATA[{"key":"firebase_device_apple_expiration","default":"0"}]]></setting>
+ <setting key="firebase_device_apple_priority"><![CDATA[{"key":"firebase_device_apple_priority","default":"10"}]]></setting>
+ <setting key="firebase_device_apple_push_type"><![CDATA[{"key":"firebase_device_apple_push_type","default":"alert"}]]></setting>
+ <setting key="firebase_device_apple_topic"><![CDATA[{"key":"firebase_device_apple_topic","default":""}]]></setting>
+ <setting key="firebase_google_service_account"><![CDATA[{"key":"firebase_google_service_account","default":""}]]></setting>
+ <setting key="firebase_log_prune_settings"><![CDATA[{"key":"firebase_log_prune_settings","default":""}]]></setting>
+ <setting key="firebase_notification_title"><![CDATA[{"key":"firebase_notification_title","default":""}]]></setting>
+ <setting key="firebase_options_analytics_label"><![CDATA[{"key":"firebase_options_analytics_label","default":""}]]></setting>
+ <setting key="firebase_registration_instructions"><![CDATA[{"key":"firebase_registration_instructions","default":""}]]></setting>
+ <hook key="settings"><![CDATA[{"type":"S","class":"\\IPS\\Theme\\class_core_front_system"}]]></hook>
+ <hook key="notification"><![CDATA[{"type":"C","class":"\\IPS\\Notification"}]]></hook>
+</build>

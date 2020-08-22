@@ -1,0 +1,28 @@
+{
+    "added": [
+        "firebase_database_column_key",
+        "firebase_database_key",
+        "firebase_device_android",
+        "firebase_device_android_clickaction",
+        "firebase_device_android_collapse_key",
+        "firebase_device_android_color",
+        "firebase_device_android_icon",
+        "firebase_device_android_priority",
+        "firebase_device_android_restricted_package_name",
+        "firebase_device_android_tag",
+        "firebase_device_android_ttl",
+        "firebase_device_apple",
+        "firebase_device_apple_collapse",
+        "firebase_device_apple_expiration",
+        "firebase_device_apple_priority",
+        "firebase_device_apple_push_type",
+        "firebase_device_apple_topic",
+        "firebase_google_service_account",
+        "firebase_log_prune_settings",
+        "firebase_notification_title",
+        "firebase_options_analytics_label",
+        "firebase_registration_instructions"
+    ],
+    "edited": [],
+    "removed": []
+}

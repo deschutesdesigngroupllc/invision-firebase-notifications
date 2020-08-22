@@ -112,8 +112,8 @@ class _Log extends \IPS\Node\Model implements \IPS\Node\Permissions
 	public static function log( CloudMessage $cloudMessage, $recipient = NULL, $response = array(), $status = self::FIREBASE_RESPONSE_SUCCESS )
 	{
 		// Anything to log?
-		if( !$cloudMessage )
-		{
+		if( !$cloudMessage ) {
+
 			// Return nothing
 			return NULL;
 		}
