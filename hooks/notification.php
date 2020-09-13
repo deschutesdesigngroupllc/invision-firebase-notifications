@@ -87,16 +87,19 @@ class firebase_hook_notification extends _HOOK_CLASS_
 	    // Get the available options
         $options = parent::availableOptions($member, $extension);
 
+        // Get our disabled preferences
+		$disabled = iterator_to_array(\IPS\Db::i()->select( '*', 'firebase_notification_preferences', array( 'member_id=? AND preference=0', $member->member_id ) )->setKeyField('notification_key')->setValueField('preference'));
+
 		// Loop through the array
         foreach ($options as $key => $value) {
 
             // If we have options
             if ($value['options']) {
 
-                // Add push notifications
+	            // Add push notifications
                 $options[$key]['options']['firebase'] = array(
                     'title' => 'member_notifications_firebase',
-                    'value' => 1,
+                    'value' => !empty(array_intersect(array_keys($disabled), $value['notificationTypes'])) ? FALSE : TRUE,
                     'editable' => TRUE
                 );
             }
