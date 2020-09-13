@@ -105,6 +105,10 @@ $lang = array(
 	'notification_all' => 'All Devices',
 	'notification_all_desc' => 'Check to send notification to all registered devices. Leave unchecked to choose between an individual device or topic.',
 
+	// Notifications 4.5
+	'push_notifications_enabled' => 'Push Notifications',
+	'push_notifications_enabled_desc' => 'Receive push notifications for this notification on your mobile device.',
+
 	// Unregister
 	'firebase_unregister_redirect' => 'You have been successfully unregistered for notifications. Please visit your Account Settings to re-register.',
 	'firebase_unregister_signedup' => 'You are currently signed up to receive push notifications.',

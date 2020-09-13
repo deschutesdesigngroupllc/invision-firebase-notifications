@@ -1,15 +1,18 @@
 <ips:template parameters="$instructions=NULL"/>
-<h2 class="ipsType_sectionHead">{lang="__app_firebase_push"}</h2>
-<hr class="ipsHr">
+<div class="ipsAreaBackground_light ipsPadding ipsBorder_bottom">
+    <h2 class="ipsType_pageTitle">{lang="__app_firebase_push"}</h2>
+</div>
+<div class="ipsPadding">
     <a data-ipsDialog data-ipsDialog-size="narrow" data-ipsDialog-title="{lang='firebase_register'}" data-ipsDialog-content="#registration_instructions" class="ipsButton ipsSpacing_bottom ipsSocial ipsSocial_google ipsType_center" style="background-color: #4285F4; min-width: 332px"">
-    <span class="ipsSocial_icon">
-        <i class="fa fa-google"></i>
-    </span>
-    <span class="ipsSocial_text" style="min-width: 300px;">{lang="firebase_register"}</span>
-</a>
-<div id="registration_instructions" class="ipsJS_hide ipsPad ipsAreaBackground_light ipsType_contained">
-    <div class="">
-        <h2 class="ipsType_sectionHead">Instructions:</h2>
-        <div class="ipsType_richText ipsType_break">{$instructions|raw}</div>
+        <span class="ipsSocial_icon">
+            <i class="fa fa-google"></i>
+        </span>
+        <span class="ipsSocial_text" style="min-width: 300px;">{lang="firebase_register"}</span>
+    </a>
+    <div id="registration_instructions" class="ipsJS_hide ipsPad ipsAreaBackground_light ipsType_contained">
+        <div class="">
+            <h2 class="ipsType_sectionHead">Instructions:</h2>
+            <div class="ipsType_richText ipsType_break">{$instructions|raw}</div>
+        </div>
     </div>
 </div>
