@@ -16,7 +16,7 @@ public static function hookData() {
   array (
     0 => 
     array (
-      'selector' => '#elSettingsTabs > div.ipsColumns.ipsColumns_collapsePhone.ipsColumns_bothSpacing > div.ipsColumn.ipsColumn_wide > div.ipsSideMenu > ul.ipsSideMenu_list',
+      'selector' => '#elSettingsTabs > div.ipsColumns.ipsColumns_collapsePhone > div.ipsColumn.ipsColumn_wide > div.ipsBox.ipsPadding.sm:ipsPadding:half.ipsResponsive_pull.sm:ipsMargin_bottom > div.ipsSideMenu > ul.ipsSideMenu_list',
       'type' => 'add_inside_end',
       'content' => '<li>
 	<a href="{url=\'app=firebase&module=settings&controller=settings\' seoTemplate=\'firebase_settings\'}" id="firebase_notifications" class="ipsType_normal ipsSideMenu_item " title="{lang=\'overview\'}" role="tab" aria-selected="">

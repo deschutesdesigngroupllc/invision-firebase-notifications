@@ -1,0 +1,15 @@
+{
+    "normal": {
+        "added": [
+            "push_notifications_enabled",
+            "push_notifications_enabled_desc"
+        ],
+        "edited": [],
+        "removed": []
+    },
+    "js": {
+        "added": [],
+        "edited": [],
+        "removed": []
+    }
+}

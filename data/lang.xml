@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <language>
- <app key="firebase" version="10008">
+ <app key="firebase" version="10009">
   <word key="__app_firebase" js="0">Firebase Notifications</word>
   <word key="__app_firebase_push" js="0">Push Notifications</word>
   <word key="module__firebase_settings" js="0">Settings</word>
@@ -92,6 +92,8 @@
   <word key="notification_data_desc" js="0">Add key/value data to send with the notification.</word>
   <word key="notification_all" js="0">All Devices</word>
   <word key="notification_all_desc" js="0">Check to send notification to all registered devices. Leave unchecked to choose between an individual device or topic.</word>
+  <word key="push_notifications_enabled" js="0">Push Notifications</word>
+  <word key="push_notifications_enabled_desc" js="0">Receive push notifications for this notification on your mobile device.</word>
   <word key="firebase_unregister_redirect" js="0">You have been successfully unregistered for notifications. Please visit your Account Settings to re-register.</word>
   <word key="firebase_unregister_signedup" js="0">You are currently signed up to receive push notifications.</word>
   <word key="firebase_unregister" js="0">Unregister for Push Notifications</word>

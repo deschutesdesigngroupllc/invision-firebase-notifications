@@ -3,49 +3,57 @@
         "name": "firebase_notification_preferences",
         "columns": {
             "member_id": {
+                "allow_null": false,
+                "auto_increment": false,
+                "comment": "Member ID Number",
+                "decimals": null,
+                "default": null,
+                "length": 20,
                 "name": "member_id",
                 "type": "BIGINT",
-                "length": 20,
-                "decimals": null,
-                "values": null,
-                "allow_null": false,
-                "default": null,
-                "comment": "Member ID Number",
                 "unsigned": true,
-                "zerofill": false,
-                "auto_increment": false,
-                "binary": false
+                "values": []
             },
             "notification_key": {
+                "allow_null": false,
+                "auto_increment": false,
+                "comment": "Notification Key",
+                "decimals": null,
+                "default": "",
+                "length": 100,
                 "name": "notification_key",
                 "type": "VARCHAR",
-                "length": 100,
-                "decimals": null,
-                "values": null,
-                "allow_null": false,
-                "default": "",
-                "comment": "Notification Key",
                 "unsigned": false,
-                "zerofill": false,
-                "auto_increment": false,
-                "binary": false
+                "values": []
             },
             "preference": {
+                "allow_null": true,
+                "auto_increment": false,
+                "comment": "Enabled Notification Methods",
+                "decimals": null,
+                "default": null,
+                "length": 0,
                 "name": "preference",
                 "type": "TEXT",
-                "length": null,
-                "decimals": null,
-                "values": null,
-                "allow_null": true,
-                "default": null,
-                "comment": "Enabled Notification Methods",
                 "unsigned": false,
-                "zerofill": false,
-                "auto_increment": false,
-                "binary": false
+                "values": []
             }
         },
-        "indexes": []
+        "indexes": {
+            "PRIMARY": {
+                "type": "primary",
+                "name": "PRIMARY",
+                "length": [
+                    null,
+                    null
+                ],
+                "columns": [
+                    "member_id",
+                    "notification_key"
+                ]
+            }
+        },
+        "collation": "utf8mb4_unicode_ci"
     },
     "firebase_users": {
         "name": "firebase_users",

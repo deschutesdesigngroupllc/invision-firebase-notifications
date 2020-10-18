@@ -6,5 +6,9 @@
     "notification": {
         "type": "C",
         "class": "\\IPS\\Notification"
+    },
+    "notifications": {
+        "type": "C",
+        "class": "\\IPS\\core\\modules\\front\\system\\notifications"
     }
 }

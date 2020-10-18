@@ -29,4 +29,5 @@
  <setting key="firebase_registration_instructions"><![CDATA[{"key":"firebase_registration_instructions","default":""}]]></setting>
  <hook key="settings"><![CDATA[{"type":"S","class":"\\IPS\\Theme\\class_core_front_system"}]]></hook>
  <hook key="notification"><![CDATA[{"type":"C","class":"\\IPS\\Notification"}]]></hook>
+ <hook key="notifications"><![CDATA[{"type":"C","class":"\\IPS\\core\\modules\\front\\system\\notifications"}]]></hook>
 </build>

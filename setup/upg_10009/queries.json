@@ -1,0 +1,20 @@
+{
+    "1": {
+        "method": "addIndex",
+        "params": [
+            "firebase_notification_preferences",
+            {
+                "type": "primary",
+                "name": "Primary Index",
+                "columns": [
+                    "member_id",
+                    "notification_key"
+                ],
+                "length": [
+                    null,
+                    null
+                ]
+            }
+        ]
+    }
+}
