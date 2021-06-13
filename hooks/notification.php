@@ -87,8 +87,8 @@ class firebase_hook_notification extends _HOOK_CLASS_
 	    // Get the available options
         $options = parent::availableOptions($member, $extension);
 
-        // Get our disabled preferences
-		$disabled = iterator_to_array(\IPS\Db::i()->select( '*', 'firebase_notification_preferences', array( 'member_id=? AND preference=0', $member->member_id ) )->setKeyField('notification_key')->setValueField('preference'));
+		// Get our enabled preferences
+		$enabled = iterator_to_array(\IPS\Db::i()->select( '*', 'firebase_notification_preferences', array( 'member_id=? AND preference=1', $member->member_id ) )->setKeyField('notification_key')->setValueField('preference'));
 
 		// Loop through the array
         foreach ($options as $key => $value) {
@@ -99,7 +99,7 @@ class firebase_hook_notification extends _HOOK_CLASS_
 	            // Add push notifications
                 $options[$key]['options']['firebase'] = array(
                     'title' => 'member_notifications_firebase',
-                    'value' => !empty(array_intersect(array_keys($disabled), $value['notificationTypes'])) ? FALSE : TRUE,
+                    'value' => empty(array_intersect(array_keys($enabled), $value['notificationTypes'])) ? FALSE : TRUE,
                     'editable' => TRUE
                 );
             }
@@ -161,7 +161,11 @@ class firebase_hook_notification extends _HOOK_CLASS_
 			}
 
 			// Catch any errors
-			catch ( Exception $exception ) {}
+			catch ( Exception $exception ) {
+
+			    // Log exception
+                \IPS\Log::log( $exception, 'firebase' );
+            }
 		}
 
 		// Return the result
