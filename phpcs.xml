@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<ruleset name="PHP_CodeSniffer">
+    <description>The coding standard for our project.</description>
+    <rule ref="PSR2"/>
+    <rule ref="PEAR">
+        <exclude name="PEAR.NamingConventions.ValidClassName.Invalid" />
+    </rule>
+    <file>hooks</file>
+    <file>modules</file>
+    <file>sources</file>
+    <file>tasks</file>
+    <exclude-pattern>*.js</exclude-pattern>
+    <exclude-pattern>*.css</exclude-pattern>
+    <arg value="p"/>
+</ruleset>

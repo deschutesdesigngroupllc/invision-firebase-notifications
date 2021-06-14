@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <language>
- <app key="firebase" version="10009">
+ <app key="firebase" version="10010">
   <word key="__app_firebase" js="0">Firebase Notifications</word>
   <word key="__app_firebase_push" js="0">Push Notifications</word>
   <word key="module__firebase_settings" js="0">Settings</word>
