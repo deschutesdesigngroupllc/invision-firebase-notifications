@@ -6,8 +6,8 @@ use Kreait\Firebase\Exception\InvalidArgumentException;
 use Kreait\Firebase\Factory;
 
 /* To prevent PHP errors (extending class does not exist) revealing path */
-if (!\defined('\IPS\SUITE_UNIQUE_KEY')) {
-    header(( isset($_SERVER['SERVER_PROTOCOL']) ? $_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.0' ) . ' 403 Forbidden');
+if (! \defined('\IPS\SUITE_UNIQUE_KEY')) {
+    header((isset($_SERVER['SERVER_PROTOCOL']) ? $_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.0').' 403 Forbidden');
     exit;
 }
 
@@ -37,7 +37,7 @@ class _Firebase extends \IPS\Patterns\Singleton
             // Try and create the factory
             try {
                 // Setup for firebase factory
-                $this->factory = ( new Factory() )->withServiceAccount($config->configuration['dir'] . DIRECTORY_SEPARATOR . $config->container . DIRECTORY_SEPARATOR . $config->filename);
+                $this->factory = ( new Factory() )->withServiceAccount($config->configuration['dir'].DIRECTORY_SEPARATOR.$config->container.DIRECTORY_SEPARATOR.$config->filename);
             }
 
             // Unable to set up factory

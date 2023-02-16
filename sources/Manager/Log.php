@@ -5,8 +5,8 @@ namespace IPS\firebase\Manager;
 use Kreait\Firebase\Messaging\CloudMessage;
 
 /* To prevent PHP errors (extending class does not exist) revealing path */
-if (!\defined('\IPS\SUITE_UNIQUE_KEY')) {
-    header(( isset($_SERVER['SERVER_PROTOCOL']) ? $_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.0' ) . ' 403 Forbidden');
+if (! \defined('\IPS\SUITE_UNIQUE_KEY')) {
+    header((isset($_SERVER['SERVER_PROTOCOL']) ? $_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.0').' 403 Forbidden');
     exit;
 }
 
@@ -59,11 +59,11 @@ class _Log extends \IPS\Node\Model implements \IPS\Node\Permissions
      *
      * @var array
      */
-    protected static $restrictions = array(
+    protected static $restrictions = [
         'app' => 'firebase',
         'module' => 'settings',
-        'prefix' => 'logs_'
-    );
+        'prefix' => 'logs_',
+    ];
 
     /**
      * [Node] Node Permission Language Prefix
@@ -91,27 +91,27 @@ class _Log extends \IPS\Node\Model implements \IPS\Node\Permissions
      *
      * @var array
      */
-    public static $permissionMap = array(
+    public static $permissionMap = [
         'view' => 'view',
-    );
+    ];
 
     /**
      * Whether a notification was successfully sent or not
      */
     const FIREBASE_RESPONSE_ERROR = 0;
+
     const FIREBASE_RESPONSE_SUCCESS = 1;
 
     /**
      * Log a notification
      *
-     * @param CloudMessage $message
-     *
+     * @param  CloudMessage  $message
      * @return |null
      */
-    public static function log(CloudMessage $cloudMessage, $recipient = null, $response = array(), $status = self::FIREBASE_RESPONSE_SUCCESS)
+    public static function log(CloudMessage $cloudMessage, $recipient = null, $response = [], $status = self::FIREBASE_RESPONSE_SUCCESS)
     {
         // Anything to log?
-        if (!$cloudMessage) {
+        if (! $cloudMessage) {
             // Return nothing
             return null;
         }
@@ -133,12 +133,12 @@ class _Log extends \IPS\Node\Model implements \IPS\Node\Permissions
     /**
      * Prune logs
      *
-     * @param  int $days Older than (days) to prune
+     * @param  int  $days Older than (days) to prune
      * @return void
      */
     public static function pruneLogs($days)
     {
         // Select from the database where date is greater than
-        \IPS\Db::i()->delete(static::$databaseTable, array( 'date<?', \IPS\DateTime::create()->sub(new \DateInterval('P' . $days . 'D'))->getTimestamp() ));
+        \IPS\Db::i()->delete(static::$databaseTable, ['date<?', \IPS\DateTime::create()->sub(new \DateInterval('P'.$days.'D'))->getTimestamp()]);
     }
 }

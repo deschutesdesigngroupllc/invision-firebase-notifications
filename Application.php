@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @brief		Firebase Notifications Application Class
  * @author		<a href='https://www.deschutesdesigngroup.com'>Deschutes Design Group LLC</a>
@@ -11,13 +12,20 @@
  
 namespace IPS\firebase;
 
-require_once \IPS\ROOT_PATH . '/applications/firebase/interface/vendor/autoload.php';
-
 /**
  * Firebase Notifications Application Class
  */
 class _Application extends \IPS\Application
 {
+	/**
+	 * _Application constructor.
+	 */
+	public function __construct()
+	{
+		// Load vendor library
+		require_once static::getRootPath() . '/applications/firebase/sources/vendor/autoload.php';
+	}
+
 	/**
 	 * [Node] Get Icon for tree
 	 *

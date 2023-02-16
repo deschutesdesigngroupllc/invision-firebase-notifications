@@ -91,13 +91,13 @@ class _updateRegistrationTokens extends \IPS\Task
                         }
                     }
 
-                        // Catch any errors
+                    // Catch any errors
                     catch (UnsupportedQuery $exception) {
                         // Throw exception
                         throw new \IPS\Task\Exception($this, sprintf('Unsupported Query: %@', $exception->getQuery()->__toString()));
                     }
 
-                        // Catch database errors
+                    // Catch database errors
                     catch (\IPS\Db\Exception $exception) {
                         // Throw exception
                         throw new \IPS\Task\Exception($this, sprintf('Database Exception: %@', $exception->getMessage()));

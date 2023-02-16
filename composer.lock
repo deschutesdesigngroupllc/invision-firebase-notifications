@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9a4df0a17e4faa1b45791e8eeb10f1a0",
+    "content-hash": "116c36c03de958f569b72713c77c135f",
     "packages": [
         {
             "name": "fig/http-message-util",
@@ -1886,6 +1886,39 @@
         }
     ],
     "packages-dev": [
+        {
+            "name": "deschutesdesigngroupllc/ips",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/DeschutesDesignGroupLLC/IPS-Source",
+                "reference": "914fddcf1930fa8bf23ba1c025061a7238aa8250"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/DeschutesDesignGroupLLC/IPS-Source/zipball/914fddcf1930fa8bf23ba1c025061a7238aa8250",
+                "reference": "914fddcf1930fa8bf23ba1c025061a7238aa8250",
+                "shasum": ""
+            },
+            "suggest": {
+                "phpdocumentor/phpdocumentor": "dev-master"
+            },
+            "default-branch": true,
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "4.3.6"
+                }
+            },
+            "autoload": {
+                "classmap": [
+                    "src"
+                ]
+            },
+            "description": "Invision power board source files used to test against",
+            "homepage": "https://www.invisioncommunity.com",
+            "time": "2021-06-14T14:34:37+00:00"
+        },
         {
             "name": "doctrine/instantiator",
             "version": "1.4.0",
@@ -4161,6 +4194,7 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
+        "deschutesdesigngroupllc/ips": 20,
         "mockery/mockery": 20
     },
     "prefer-stable": false,

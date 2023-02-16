@@ -3,8 +3,8 @@
 namespace IPS\firebase\modules\front\settings;
 
 /* To prevent PHP errors (extending class does not exist) revealing path */
-if (!\defined('\IPS\SUITE_UNIQUE_KEY')) {
-    header(( isset($_SERVER['SERVER_PROTOCOL']) ? $_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.0' ) . ' 403 Forbidden');
+if (! \defined('\IPS\SUITE_UNIQUE_KEY')) {
+    header((isset($_SERVER['SERVER_PROTOCOL']) ? $_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.0').' 403 Forbidden');
     exit;
 }
 
@@ -35,7 +35,7 @@ class _register extends \IPS\Dispatcher\Controller
 
             // Get our database
             $database = \IPS\firebase\Manager\Firebase::i()->factory()->createDatabase();
-            $reference = $database->getReference(\IPS\Settings::i()->firebase_database_key . DIRECTORY_SEPARATOR . $user->uid);
+            $reference = $database->getReference(\IPS\Settings::i()->firebase_database_key.DIRECTORY_SEPARATOR.$user->uid);
 
             // If the snap shot has data
             if ($reference->getSnapshot()->exists()) {

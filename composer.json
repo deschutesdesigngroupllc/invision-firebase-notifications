@@ -17,17 +17,25 @@
   ],
   "homepage": "https://www.deschutesdesigngroup.com/",
   "config": {
-    "vendor-dir": "interface/vendor"
+    "vendor-dir": "sources/vendor"
   },
   "autoload": {
     "psr-4": {
       "Kreait\\": "interface/vendor/kreait/firebase-php/src/"
     }
   },
+  "repositories": [
+    {
+      "type": "vcs",
+      "url": "https://github.com/DeschutesDesignGroupLLC/IPS-Source",
+      "no-api": true
+    }
+  ],
   "require": {
     "kreait/firebase-php": "^4.40"
   },
   "require-dev": {
+    "deschutesdesigngroupllc/ips" : "dev-master",
     "phpunit/phpunit": "^9",
     "mockery/mockery": "dev-master",
     "squizlabs/php_codesniffer": "^3.6.0"

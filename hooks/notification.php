@@ -20,10 +20,18 @@ class firebase_hook_notification extends _HOOK_CLASS_
         $matrix = parent::buildMatrix($member);
 
         // Get our notification preference data
-        $preferences = iterator_to_array(\IPS\Db::i()->select('*', 'firebase_notification_preferences', array( 'member_id=?', $member->member_id ))->setKeyField('notification_key')->setValueField('preference'));
+        $preferences = iterator_to_array(
+            \IPS\Db::i()->select(
+                '*',
+                'firebase_notification_preferences',
+                array( 'member_id=?', $member->member_id )
+            )
+                ->setKeyField('notification_key')
+                ->setValueField('preference')
+        );
 
         // Insert new firebase column into the notification matrix
-        $matrix->columns[ 'member_notifications_firebase' ] = function ($key, $value, $data) use ($preferences) {
+        $matrix->columns[ 'member_notifications_firebase' ] = function ($key) use ($preferences) {
             // Get key name
             $column = trim(preg_replace('/[\[{\(].*[\]}\)]/U', '', $key));
 
@@ -46,7 +54,10 @@ class firebase_hook_notification extends _HOOK_CLASS_
     public static function saveMatrix(\IPS\Member $member, $values)
     {
         // Remove our current notification preferences
-        \IPS\Db::i()->delete('firebase_notification_preferences', array( 'member_id=?', $member->member_id ));
+        \IPS\Db::i()->delete(
+            'firebase_notification_preferences',
+            array( 'member_id=?', $member->member_id)
+        );
 
         // Create our insert array
         $insert = array();
@@ -84,7 +95,15 @@ class firebase_hook_notification extends _HOOK_CLASS_
         $options = parent::availableOptions($member, $extension);
 
         // Get our enabled preferences
-        $enabled = iterator_to_array(\IPS\Db::i()->select('*', 'firebase_notification_preferences', array( 'member_id=? AND preference=1', $member->member_id ))->setKeyField('notification_key')->setValueField('preference'));
+        $enabled = iterator_to_array(
+            \IPS\Db::i()->select(
+                '*',
+                'firebase_notification_preferences',
+                array( 'member_id=? AND preference=1', $member->member_id )
+            )
+                ->setKeyField('notification_key')
+                ->setValueField('preference')
+        );
 
         // Loop through the array
         foreach ($options as $key => $value) {

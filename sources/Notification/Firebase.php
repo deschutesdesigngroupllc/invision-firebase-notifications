@@ -11,8 +11,8 @@ use Kreait\Firebase\Messaging\CloudMessage;
 use Kreait\Firebase\Messaging\Notification;
 
 /* To prevent PHP errors (extending class does not exist) revealing path */
-if (!\defined('\IPS\SUITE_UNIQUE_KEY')) {
-    header(( isset($_SERVER['SERVER_PROTOCOL']) ? $_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.0' ) . ' 403 Forbidden');
+if (! \defined('\IPS\SUITE_UNIQUE_KEY')) {
+    header((isset($_SERVER['SERVER_PROTOCOL']) ? $_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.0').' 403 Forbidden');
     exit;
 }
 
@@ -40,7 +40,7 @@ class _Firebase extends \IPS\Notification
      *
      * @var array
      */
-    protected $data = array();
+    protected $data = [];
 
     /**
      * The type of notification to be sent. Use to construct the notification's
@@ -56,7 +56,7 @@ class _Firebase extends \IPS\Notification
      *
      * @var array
      */
-    protected $tokens = array();
+    protected $tokens = [];
 
     /**
      * The topic to send the notification to. Must use the
@@ -70,6 +70,7 @@ class _Firebase extends \IPS\Notification
      * The types of messages that can be sent
      */
     const FIREBASE_MESSAGE_TYPE_TOKEN = 0;
+
     const FIREBASE_MESSAGE_TYPE_TOPIC = 1;
 
     /**
@@ -84,11 +85,10 @@ class _Firebase extends \IPS\Notification
      *
      * @param $title
      * @param $body
-     * @param array $data
-     *
+     * @param  array  $data
      * @return _Firebase
      */
-    public static function create($title, $body, $data = array())
+    public static function create($title, $body, $data = [])
     {
         // Return the object
         $notification = new static();
@@ -105,8 +105,7 @@ class _Firebase extends \IPS\Notification
     /**
      * Create a Firebase Notification from a native IPB notification.
      *
-     * @param \IPS\Notification $notification
-     *
+     * @param  \IPS\Notification  $notification
      * @return _Firebase
      */
     public static function createFromNotification(\IPS\Notification $notification)
@@ -122,8 +121,8 @@ class _Firebase extends \IPS\Notification
 
         // Get the notification title and body
         $firebase->title = isset(\IPS\Settings::i()->firebase_notification_title) ? \IPS\Settings::i()->firebase_notification_title : \IPS\Member::loggedIn()->language()->addToStack('firebase_notification_title_default');
-        $firebase->body = key_exists('title', $data) ? $data[ 'title' ] : \IPS\Member::loggedIn()->language()->addToStack('firebase_notification_body_default');
-        $url = ( key_exists('url', $data) and $data[ 'url' ] instanceof \IPS\Http\Url ) ? $data[ 'url' ] : null;
+        $firebase->body = array_key_exists('title', $data) ? $data['title'] : \IPS\Member::loggedIn()->language()->addToStack('firebase_notification_body_default');
+        $url = (array_key_exists('url', $data) and $data['url'] instanceof \IPS\Http\Url) ? $data['url'] : null;
 
         // Parse the outputs
         \IPS\Member::loggedIn()->language()->parseOutputForDisplay($firebase->title);
@@ -132,7 +131,7 @@ class _Firebase extends \IPS\Notification
         // If we have a URL
         if ($url) {
             // Compose our data load
-            $firebase->data = array( 'url' => $url->__toString() );
+            $firebase->data = ['url' => $url->__toString()];
         }
 
         // If we have recipients
@@ -147,8 +146,8 @@ class _Firebase extends \IPS\Notification
             );
 
             // Create where statement
-            $where = array();
-            $where[] = array( 'notification_key=?', $notification->key );
+            $where = [];
+            $where[] = ['notification_key=?', $notification->key];
             $where[] = \IPS\Db::i()->in('member_id', $member_ids);
 
             // Fetch the user's preferences for the notification key within our own preference settings
@@ -157,7 +156,7 @@ class _Firebase extends \IPS\Notification
             // If we have members who want to receive firebase notifications
             if (\count($preferences > 0)) {
                 // Find the tokens of the user we want to send a notification to
-                $firebase->tokens = iterator_to_array(\IPS\Db::i()->select('*', 'firebase_users', array( array( \IPS\Db::i()->in('member_id', array_keys($preferences)) ), array( 'registration_token IS NOT NULL' ) ))->setKeyField('member_id')->setValueField('registration_token'));
+                $firebase->tokens = iterator_to_array(\IPS\Db::i()->select('*', 'firebase_users', [[\IPS\Db::i()->in('member_id', array_keys($preferences))], ['registration_token IS NOT NULL']])->setKeyField('member_id')->setValueField('registration_token'));
             }
         }
 
@@ -171,7 +170,6 @@ class _Firebase extends \IPS\Notification
      *
      * @param $type
      * @param $value
-     *
      * @return _Firebase
      */
     public function withTarget($type, $value)
@@ -183,16 +181,16 @@ class _Firebase extends \IPS\Notification
 
                 // Set the type
                 $this->type = self::FIREBASE_MESSAGE_TYPE_TOKEN;
-                $this->tokens = \is_array($value) ? $value : array( $value );
-            break;
+                $this->tokens = \is_array($value) ? $value : [$value];
+                break;
 
-            // Topic
+                // Topic
             case self::FIREBASE_MESSAGE_TYPE_TOPIC:
 
                 // Set the type
                 $this->type = self::FIREBASE_MESSAGE_TYPE_TOPIC;
                 $this->topic = $value;
-            break;
+                break;
         }
 
         // Return the object
@@ -200,11 +198,12 @@ class _Firebase extends \IPS\Notification
     }
 
     /**
-     * Send the Firebase notification
+     * Send Notification
      *
-     * @return array $response
+     * @param  array  $sentTo		Members who have already received a notification and how (same format as the return value) to prevent duplicates
+     * @return	array	The members that were notified and how they were notified
      */
-    public function send()
+    public function send($sentTo = [])
     {
         // Create our message
         $message = $this->_constructNotificationMessage($this->title, $this->body, $this->data);
@@ -216,8 +215,7 @@ class _Firebase extends \IPS\Notification
     /**
      * Send the Firebase notifications using the injected message.
      *
-     * @param CloudMessage $message The notification message to send
-     *
+     * @param  CloudMessage  $message The notification message to send
      * @return array|bool       Return the response or FALSE if failed
      */
     protected function _sendFirebaseNotifications(CloudMessage $message)
@@ -260,9 +258,9 @@ class _Firebase extends \IPS\Notification
                     }
 
                     // Break the switch
-                break;
+                    break;
 
-                // Send to a topic
+                    // Send to a topic
                 case self::FIREBASE_MESSAGE_TYPE_TOPIC:
 
                     // Send the notification
@@ -272,7 +270,7 @@ class _Firebase extends \IPS\Notification
                     \IPS\firebase\Manager\Log::log($message, $this->topic, $response, \IPS\firebase\Manager\Log::FIREBASE_RESPONSE_SUCCESS);
 
                     // Break the switch
-    break;
+                    break;
             }
 
             // Return the response
@@ -321,10 +319,9 @@ class _Firebase extends \IPS\Notification
     /**
      * Constructs a new CloudMessage
      *
-     * @param null $title The title of the message
-     * @param null $body  The main body content of the message
-     * @param null $data  [optional] Any optional data to be added to the message
-     *
+     * @param  null  $title The title of the message
+     * @param  null  $body  The main body content of the message
+     * @param  null  $data  [optional] Any optional data to be added to the message
      * @return CloudMessage
      */
     protected function _constructNotificationMessage($title, $body, $data = null)
@@ -342,30 +339,30 @@ class _Firebase extends \IPS\Notification
         }
 
         // Do we have data to add to the notification
-        if ($data and !empty($data)) {
+        if ($data and ! empty($data)) {
             // Add the data to the message
             $message = $message->withData($data);
         }
 
         // Get FCM options
-        $options = \IPS\Settings::i()->firebase_options_analytics_label != null ? array( 'analytics_label' => \IPS\Settings::i()->firebase_options_analytics_label ) : null;
+        $options = \IPS\Settings::i()->firebase_options_analytics_label != null ? ['analytics_label' => \IPS\Settings::i()->firebase_options_analytics_label] : null;
 
         // If we want to attach an apple configuration
         if (\IPS\Settings::i()->firebase_device_apple) {
             // Add the apple configuration
-            $message= $message->withApnsConfig($this->_addAppleConfiguration($notification, $data, $options));
+            $message = $message->withApnsConfig($this->_addAppleConfiguration($notification, $data, $options));
         }
 
         // If we want to attach an android configuration
         if (\IPS\Settings::i()->firebase_device_android) {
             // Add the android configuration
-            $message= $message->withAndroidConfig($this->_addAndroidConfiguration($notification, $data, $options));
+            $message = $message->withAndroidConfig($this->_addAndroidConfiguration($notification, $data, $options));
         }
 
         // If we have FCM options
         if ($options) {
             // Add the FCM options
-            $message= $message->withFcmOptions($options);
+            $message = $message->withFcmOptions($options);
         }
 
         // Return our message
@@ -375,14 +372,14 @@ class _Firebase extends \IPS\Notification
     /**
      * Compose an Apple specific configuration
      *
-     * @param Notification $notification
-     * @param array        $data
-     * @param array        $options
+     * @param  Notification  $notification
+     * @param  array  $data
+     * @param  array  $options
      */
-    protected function _addAppleConfiguration(Notification $notification, $data = array(), $options = array())
+    protected function _addAppleConfiguration(Notification $notification, $data = [], $options = [])
     {
         // Create the config
-        $config = array(
+        $config = [
             'headers' => [
                 'apns-priority' => \IPS\Settings::i()->firebase_device_apple_priority,
                 'apns-push-type' => \IPS\Settings::i()->firebase_device_apple_push_type,
@@ -391,11 +388,11 @@ class _Firebase extends \IPS\Notification
                 'aps' => [
                     'alert' => [
                         'title' => $notification->title(),
-                        'body' => $notification->body()
-                    ]
-                ]
-            ]
-        );
+                        'body' => $notification->body(),
+                    ],
+                ],
+            ],
+        ];
 
         // Attach headers
         if (\IPS\Settings::i()->firebase_device_apple_collapse != null) {
@@ -412,7 +409,7 @@ class _Firebase extends \IPS\Notification
         // Attach headers
         if (\IPS\Settings::i()->firebase_device_apple_expiration != 0) {
             // Add header
-            $config['headers']['apns-expiration'] = strtotime('+'. \IPS\Settings::i()->firebase_device_apple_expiration . ' days', time());
+            $config['headers']['apns-expiration'] = strtotime('+'.\IPS\Settings::i()->firebase_device_apple_expiration.' days', time());
         }
 
         // If we have FCM options
@@ -428,27 +425,26 @@ class _Firebase extends \IPS\Notification
     /**
      * Compose an Android specific notification
      *
-     * @param Notification $notification
-     * @param array        $data
-     * @param array        $options
-     *
+     * @param  Notification  $notification
+     * @param  array  $data
+     * @param  array  $options
      * @return array
      */
-    protected function _addAndroidConfiguration(Notification $notification, $data = array(), $options = array())
+    protected function _addAndroidConfiguration(Notification $notification, $data = [], $options = [])
     {
         // Create the config
-        $config = array(
-            'ttl' => \IPS\Settings::i()->firebase_device_android_ttl . 's',
+        $config = [
+            'ttl' => \IPS\Settings::i()->firebase_device_android_ttl.'s',
             'priority' => \IPS\Settings::i()->firebase_device_android_priority,
             'notification' => [
                 'title' => $notification->title(),
                 'body' => $notification->body(),
-                'color' => \IPS\Settings::i()->firebase_device_android_color
-            ]
-        );
+                'color' => \IPS\Settings::i()->firebase_device_android_color,
+            ],
+        ];
 
         // If we have data
-        if ($data and !empty($data)) {
+        if ($data and ! empty($data)) {
             // Add data
             $config['data'] = $data;
         }
@@ -501,12 +497,13 @@ class _Firebase extends \IPS\Notification
      * item.
      *
      * @return array                   An array of the notification data.
+     *
      * @throws \RuntimeException
      */
     protected function _getNotificationData(\IPS\Notification $notification)
     {
         // Our data
-        $data = array();
+        $data = [];
 
         // Try and get the notification data
         try {
