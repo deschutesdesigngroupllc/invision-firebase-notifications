@@ -34,7 +34,7 @@ $lang = array(
 	'firebase_google_service_account_desc' => 'Upload your Google Service Account credentials that can be found in your Project Settings. The Service Account must be a "Firebase Admin SDK" account.',
 	'firebase_database_header' => 'Database Settings',
 	'firebase_database_message' => 'Firebase notifications work by retrieving a list of stored registration tokens in your Firebase Realtime Database. Please fill out the correct database keys below so that Invision Power Board can properly query your database for the registration tokens. Your Realtime Database should be constructed following the schema below:',
-	'firebase_database_message_schema' => '<div class="ipsAreaBackground ipsPad"><div class="ipsPad" style="background-color: white;"><span style="font-family:courier new,courier,monospace;">{ "database_key" : [ { "uid" : { "datbase_token_key" : "registration_token" } } ] }</span></div></div>',
+	'firebase_database_message_schema' => '<div class="ipsAreaBackground ipsPad"><div class="ipsPad" style="background-color: white;"><span style="font-family:courier new,courier,monospace;">{ "database_key" : [ { "uid" : { "database_token_key" : "registration_token" } } ] }</span></div></div>',
 	'firebase_database_key' => 'Database Key',
 	'firebase_database_key_desc' => 'Please enter the database key where the list of registration tokens is stored in.',
 	'firebase_database_column_key' => 'Database Token Key',

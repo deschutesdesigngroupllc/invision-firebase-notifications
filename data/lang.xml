@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <language>
- <app key="firebase" version="10011">
+ <app key="firebase" version="10012">
   <word key="__app_firebase" js="0">Firebase Notifications</word>
   <word key="__app_firebase_push" js="0">Push Notifications</word>
   <word key="module__firebase_settings" js="0">Settings</word>
@@ -24,7 +24,7 @@
   <word key="firebase_google_service_account_desc" js="0">Upload your Google Service Account credentials that can be found in your Project Settings. The Service Account must be a &quot;Firebase Admin SDK&quot; account.</word>
   <word key="firebase_database_header" js="0">Database Settings</word>
   <word key="firebase_database_message" js="0">Firebase notifications work by retrieving a list of stored registration tokens in your Firebase Realtime Database. Please fill out the correct database keys below so that Invision Power Board can properly query your database for the registration tokens. Your Realtime Database should be constructed following the schema below:</word>
-  <word key="firebase_database_message_schema" js="0"><![CDATA[<div class="ipsAreaBackground ipsPad"><div class="ipsPad" style="background-color: white;"><span style="font-family:courier new,courier,monospace;">{ "database_key" : [ { "uid" : { "datbase_token_key" : "registration_token" } } ] }</span></div></div>]]></word>
+  <word key="firebase_database_message_schema" js="0"><![CDATA[<div class="ipsAreaBackground ipsPad"><div class="ipsPad" style="background-color: white;"><span style="font-family:courier new,courier,monospace;">{ "database_key" : [ { "uid" : { "database_token_key" : "registration_token" } } ] }</span></div></div>]]></word>
   <word key="firebase_database_key" js="0">Database Key</word>
   <word key="firebase_database_key_desc" js="0">Please enter the database key where the list of registration tokens is stored in.</word>
   <word key="firebase_database_column_key" js="0">Database Token Key</word>
