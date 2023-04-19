@@ -1,19 +1,19 @@
 <?php
 /**
  * @brief      pruneLogs Task
+ *
  * @author     <a href='https://www.invisioncommunity.com'>Invision Power Services, Inc.</a>
  * @copyright  (c) Invision Power Services, Inc.
  * @license    https://www.invisioncommunity.com/legal/standards/
- * @package    Invision Community
- * @subpackage firebase
+ *
  * @since      26 Mar 2020
  */
 
 namespace IPS\firebase\tasks;
 
 /* To prevent PHP errors (extending class does not exist) revealing path */
-if (!\defined('\IPS\SUITE_UNIQUE_KEY')) {
-    header(( isset($_SERVER['SERVER_PROTOCOL']) ? $_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.0' ) . ' 403 Forbidden');
+if (! \defined('\IPS\SUITE_UNIQUE_KEY')) {
+    header((isset($_SERVER['SERVER_PROTOCOL']) ? $_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.0').' 403 Forbidden');
     exit;
 }
 
@@ -31,6 +31,7 @@ class _pruneLogs extends \IPS\Task
      * Tasks should execute within the time of a normal HTTP request.
      *
      * @return mixed   Message to log or NULL
+     *
      * @throws \IPS\Task\Exception
      */
     public function execute()
@@ -44,7 +45,7 @@ class _pruneLogs extends \IPS\Task
         // Return nothing
         return null;
     }
-    
+
     /**
      * Cleanup
      *
