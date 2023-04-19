@@ -1,11 +1,11 @@
 <?php
 /**
  * @brief      updateRegistrationTokens Task
+ *
  * @author     <a href='https://www.invisioncommunity.com'>Invision Power Services, Inc.</a>
  * @copyright  (c) Invision Power Services, Inc.
  * @license    https://www.invisioncommunity.com/legal/standards/
- * @package    Invision Community
- * @subpackage firebase
+ *
  * @since      25 Mar 2020
  */
 
@@ -15,8 +15,8 @@ namespace IPS\firebase\tasks;
 
 use Kreait\Firebase\Exception\Database\UnsupportedQuery;
 
-if (!\defined('\IPS\SUITE_UNIQUE_KEY')) {
-    header(( isset($_SERVER['SERVER_PROTOCOL']) ? $_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.0' ) . ' 403 Forbidden');
+if (! \defined('\IPS\SUITE_UNIQUE_KEY')) {
+    header((isset($_SERVER['SERVER_PROTOCOL']) ? $_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.0').' 403 Forbidden');
     exit;
 }
 
@@ -34,6 +34,7 @@ class _updateRegistrationTokens extends \IPS\Task
      * Tasks should execute within the time of a normal HTTP request.
      *
      * @return mixed   Message to log or NULL
+     *
      * @throws \IPS\Task\Exception
      */
     public function execute()
@@ -81,7 +82,7 @@ class _updateRegistrationTokens extends \IPS\Task
                                         $token = $tokens[$user->uid][\IPS\Settings::i()->firebase_database_column_key];
 
                                         // Update our database with their registration token
-                                        \IPS\Db::i()->insert('firebase_users', array( 'member_id' => $member->member_id, 'firebase_uid' => $user->uid, 'registration_token' => $token ), true);
+                                        \IPS\Db::i()->insert('firebase_users', ['member_id' => $member->member_id, 'firebase_uid' => $user->uid, 'registration_token' => $token], true);
 
                                         // Add to updates
                                         $updatesPerformed++;
@@ -112,7 +113,7 @@ class _updateRegistrationTokens extends \IPS\Task
         // Firebase not setup yet
         return 'Firebase Not Configured Correctly';
     }
-    
+
     /**
      * Cleanup
      *

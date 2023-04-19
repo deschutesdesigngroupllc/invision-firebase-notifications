@@ -83,8 +83,6 @@ class _Firebase extends \IPS\Notification
     /**
      * Create a Firebase Notification using custom data.
      *
-     * @param $title
-     * @param $body
      * @param  array  $data
      * @return _Firebase
      */
@@ -105,7 +103,6 @@ class _Firebase extends \IPS\Notification
     /**
      * Create a Firebase Notification from a native IPB notification.
      *
-     * @param  \IPS\Notification  $notification
      * @return _Firebase
      */
     public static function createFromNotification(\IPS\Notification $notification)
@@ -168,8 +165,6 @@ class _Firebase extends \IPS\Notification
      * Sets the notification target to either token or topic and fills
      * in the appropriate tokens/topic object properties.
      *
-     * @param $type
-     * @param $value
      * @return _Firebase
      */
     public function withTarget($type, $value)
@@ -372,7 +367,6 @@ class _Firebase extends \IPS\Notification
     /**
      * Compose an Apple specific configuration
      *
-     * @param  Notification  $notification
      * @param  array  $data
      * @param  array  $options
      */
@@ -425,7 +419,6 @@ class _Firebase extends \IPS\Notification
     /**
      * Compose an Android specific notification
      *
-     * @param  Notification  $notification
      * @param  array  $data
      * @param  array  $options
      * @return array

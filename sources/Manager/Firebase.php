@@ -18,8 +18,6 @@ class _Firebase extends \IPS\Patterns\Singleton
 {
     /**
      * Base factory
-     *
-     * @var
      */
     protected $factory;
 
