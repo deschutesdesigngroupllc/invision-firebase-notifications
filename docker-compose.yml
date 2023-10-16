@@ -5,19 +5,8 @@ services:
     ports:
       - '80:80'
     volumes:
-      - './invision:/var/www/html' # Edit For Your Local Environment
-      - './api/:/var/www/html/applications/firebase/api'
-      - './data/:/var/www/html/applications/firebase/data'
-      - './dev/:/var/www/html/applications/firebase/dev'
-      - './extensions/:/var/www/html/applications/firebase/extensions'
-      - './hooks/:/var/www/html/applications/firebase/hooks'
-      - './interface/:/var/www/html/applications/firebase/interface'
-      - './modules/:/var/www/html/applications/firebase/modules'
-      - './setup/:/var/www/html/applications/firebase/setup'
-      - './sources:/var/www/html/applications/firebase/sources'
-      - './tasks/:/var/www/html/applications/firebase/tasks'
-      - './widgets/:/var/www/html/applications/firebase/widgets'
-      - './Application.php:/var/www/html/applications/firebase/Application.php'
+      - './invision:/var/www/html'
+      - './src/:/var/www/html/applications/firebase'
       - './nginx/conf.d/site.conf:/etc/nginx/conf.d/site.conf'
     networks:
       - invision
@@ -32,22 +21,9 @@ services:
       dockerfile: Dockerfile
     image: invision-8.1/app
     volumes:
-      - './invision:/var/www/html' # Edit For Your Local Environment
-      - './api/:/var/www/html/applications/firebase/api'
-      - './data/:/var/www/html/applications/firebase/data'
-      - './dev/:/var/www/html/applications/firebase/dev'
-      - './extensions/:/var/www/html/applications/firebase/extensions'
-      - './hooks/:/var/www/html/applications/firebase/hooks'
-      - './interface/:/var/www/html/applications/firebase/interface'
-      - './modules/:/var/www/html/applications/firebase/modules'
-      - './setup/:/var/www/html/applications/firebase/setup'
-      - './sources:/var/www/html/applications/firebase/sources'
-      - './tasks/:/var/www/html/applications/firebase/tasks'
-      - './widgets/:/var/www/html/applications/firebase/widgets'
-      - './Application.php:/var/www/html/applications/firebase/Application.php'
+      - './invision:/var/www/html'
+      - './src/:/var/www/html/applications/firebase'
       - './php/conf.d/php.ini:/usr/local/etc/php/conf.d/100-custom.ini'
-    extra_hosts:
-      host.docker.internal: host-gateway
     networks:
       - invision
   mysql:
